@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="es" data-hatch-color-scheme="dark" data-hatch-accent="blue" data-theme="dark"><head><script data-hatch-cvm-opaque-url-compat="" nonce="f3aed08be5b649ad9b574ee97f41c8d7">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="f3aed08be5b649ad9b574ee97f41c8d7">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="f3aed08be5b649ad9b574ee97f41c8d7">(function(){var TOKEN="b25320b8-848e-4f2d-a10c-e0e87e374c10";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"gestion-de-taller-web","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="es" data-hatch-color-scheme="dark" data-hatch-accent="blue" data-theme="dark"><head><script data-hatch-cvm-opaque-url-compat="" nonce="c9db9ecc854b4571964ea546a208b0ba">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="c9db9ecc854b4571964ea546a208b0ba">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="c9db9ecc854b4571964ea546a208b0ba">(function(){var TOKEN="781e46d3-615e-4690-a692-a28c195b3d95";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"gestion-de-taller-web","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="meta-tema" content="#0d141b">
 <link rel="icon" href="data:,">
 <title>Mi taller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +13,10 @@
 :root{
   color-scheme:light;
   --bg:#edf0f3; --surface:#ffffff; --surface2:#f6f8fa; --ink:#16222d; --muted:#5d6d7c;
-  --line:#d8e0e8; --nav:#0e2233; --nav-ink:#c7d6e2; --accent:#e86a17; --accent-ink:#ffffff;
+  --line:#d8e0e8; --nav:#ffffff; --nav-ink:#5d6d7c; --nav-strong:#16222d;
+  --nav-hover:#eef3f7; --nav-line:#d8e0e8; --toast-bg:#16222d; --toast-ink:#ffffff;
+  --code-bg:#eef3f7; --code-ink:#16222d;
+  --accent:#e86a17; --accent-ink:#ffffff;
   --teal:#0e7c86; --ok:#177245; --warn:#b45309; --bad:#b3261e; --chip:#e7edf2;
   --brand:#0a72ad;
   --shadow:0 10px 30px rgba(14,34,51,.10); --radius:14px;
@@ -20,7 +24,10 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0d141b; --surface:#16212c; --surface2:#1b2937; --ink:#e8eff5; --muted:#9db0c0;
-  --line:#2a3a49; --nav:#08131e; --nav-ink:#b9cbda; --chip:#223242; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --line:#2a3a49; --nav:#08131e; --nav-ink:#b9cbda; --nav-strong:#ffffff;
+  --nav-hover:rgba(255,255,255,.08); --nav-line:rgba(255,255,255,.12);
+  --toast-bg:#e8eff5; --toast-ink:#16222d; --code-bg:#0b1c2a; --code-ink:#cfe6f5;
+  --chip:#223242; --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -33,15 +40,16 @@ a{color:var(--teal)}
 .layout{display:flex;min-height:100vh}
 /* ---------- Sidebar ---------- */
 .sidebar{width:238px;flex:0 0 238px;background:var(--nav);color:var(--nav-ink);display:flex;flex-direction:column;
+  border-right:1px solid var(--nav-line);
   position:sticky;top:0;height:100vh;padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.shop{display:flex;gap:11px;align-items:center;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.shop{display:flex;gap:11px;align-items:center;padding:2px 6px 16px;border-bottom:1px solid var(--nav-line)}
 .shop .mark{width:40px;height:40px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:0 0 40px}
-.shop b{color:#fff;font-size:16px;display:block;line-height:1.15}
+.shop b{color:var(--nav-strong);font-size:16px;display:block;line-height:1.15}
 .shop span{font-size:12px;opacity:.85}
-.nav{display:flex;flex-direction:column;gap:3px;margin-top:16px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:16px;flex:1;min-height:0;overflow-y:auto;padding-right:2px}
 .nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--nav-ink);
   padding:11px 12px;border-radius:10px;font-weight:600;font-size:14.5px;min-height:44px}
-.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button:hover{background:var(--nav-hover);color:var(--nav-strong)}
 .nav button.on{background:var(--accent);color:#fff}
 .nav svg{flex:0 0 20px}
 /* ---------- Main ---------- */
@@ -73,6 +81,7 @@ h2.sec{font-size:18px;margin:26px 0 12px;letter-spacing:-.01em}
 .search{flex:1;min-width:200px;position:relative}
 .search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);min-height:44px}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+::placeholder{color:var(--muted);opacity:1}
 select.filter,input.field,textarea.field{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);min-height:44px}
 .list{display:flex;flex-direction:column;gap:10px}
 .row-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
@@ -122,9 +131,9 @@ tr:last-child td{border-bottom:0}
 .timeline li{padding:9px 0 9px 18px;border-left:2px solid var(--line);position:relative;font-size:14px}
 .timeline li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .timeline time{color:var(--muted);font-size:12.5px;display:block}
-.barcode{background:#fff;border-radius:10px;padding:14px;text-align:center;color:#111}
+.barcode{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--ink)}
 .barcode .code{font-family:"IBM Plex Mono",monospace;letter-spacing:.18em;font-size:14px;margin-top:6px}
-pre.sql{background:#0b1c2a;color:#cfe6f5;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.55;max-height:340px}
+pre.sql{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.55;max-height:340px}
 ol.steps{margin:8px 0;padding-left:22px;line-height:1.65;font-size:14.5px}
 .flujo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
 .paso{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
@@ -166,12 +175,12 @@ form .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field-wrap input,.field-wrap select,.field-wrap textarea{padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);min-height:44px;width:100%}
 .modal-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .modal-foot .btn{flex:1}
-.invoice{background:#fff;color:#16222d;border:1px solid #d8e0e8;border-radius:12px;padding:24px}
-.invoice h3{margin:0;font-size:21px}.invoice .muted{color:#5d6d7c}
-.invoice table th,.invoice table td{border-color:#e3eaf0}
-.total-line{display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:2px solid #16222d;padding-top:12px;margin-top:12px}
+.invoice{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:24px}
+.invoice h3{margin:0;font-size:21px}.invoice .muted{color:var(--muted)}
+.invoice table th,.invoice table td{border-color:var(--line)}
+.total-line{display:flex;justify-content:space-between;font-size:18px;font-weight:800;border-top:2px solid var(--ink);padding-top:12px;margin-top:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--nav);color:#fff;padding:13px 19px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;box-shadow:var(--shadow);
+  background:var(--toast-bg);color:var(--toast-ink);padding:13px 19px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;box-shadow:var(--shadow);
   max-width:min(92vw,520px);text-align:center}
 .shop .mark img{width:100%;height:100%;object-fit:cover;border-radius:11px}
 .banner-limitado{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fef9c3;color:#713f12;border:1px solid #eab308;border-radius:var(--radius);padding:13px 16px;margin-bottom:16px;font-size:14px;line-height:1.45}
@@ -199,8 +208,8 @@ details.desplegable[open]>summary::after{content:"▴"}
 .invoice.pos80 h3{font-size:19px;text-align:center}
 .invoice.pos80 .centro{text-align:center}
 .invoice.pos80 .logo-local{width:54px;height:54px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 7px}
-.invoice.pos80 .logo-icono{width:46px;height:46px;border-radius:10px;background:#16222d;color:#fff;display:grid;place-items:center;margin:0 auto 7px}
-.invoice.pos80 .sep{border-top:1px dashed #9db0c0;margin:11px 0}
+.invoice.pos80 .logo-icono{width:46px;height:46px;border-radius:10px;background:var(--ink);color:var(--surface);display:grid;place-items:center;margin:0 auto 7px}
+.invoice.pos80 .sep{border-top:1px dashed var(--muted);margin:11px 0}
 .invoice.pos80 table{font-size:12.5px}
 .invoice.pos80 th,.invoice.pos80 td{padding:5px 3px}
 .invoice.pos80 .total-line{font-size:17px}
@@ -221,14 +230,14 @@ details.desplegable[open]>summary::after{content:"▴"}
   margin-bottom:18px;box-shadow:var(--shadow)}
 .recordatorio-membresia .contador-membresia b{font-size:30px}
 .recordatorio-membresia p{margin:0;line-height:1.5}
-.etiqueta-recepcion{background:#fff;color:#111;border:1px dashed #9db0c0;border-radius:8px;
+.etiqueta-recepcion{background:var(--surface);color:var(--ink);border:1px dashed var(--muted);border-radius:8px;
   width:min(340px,100%);aspect-ratio:4/3;margin:0 auto;padding:16px 18px;display:flex;flex-direction:column;
   justify-content:space-between;overflow:hidden;text-align:center}
-.etiqueta-recepcion .er-fecha{font-size:13px;font-weight:600;color:#555;margin-top:3px;white-space:nowrap;
+.etiqueta-recepcion .er-fecha{font-size:13px;font-weight:600;color:var(--muted);margin-top:3px;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .etiqueta-recepcion .er-equipo{font-weight:800;font-size:21px;line-height:1.15;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
-.etiqueta-recepcion .er-cliente{font-size:16px;font-weight:600;color:#333;white-space:nowrap;
+.etiqueta-recepcion .er-cliente{font-size:16px;font-weight:600;color:var(--muted);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .etiqueta-recepcion .er-barcode{margin-top:10px}
 .etiqueta-recepcion .er-barcode svg{display:block;width:100%}
@@ -242,22 +251,43 @@ details.desplegable[open]>summary::after{content:"▴"}
 .check-line small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.45}
 .ajustes-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .ajustes-nav .btn{min-height:44px}
+.aviso-mensaje{white-space:pre-line;line-height:1.65}
+.aviso-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.aviso-acciones .btn{flex:1 1 210px;min-height:50px;font-size:15px}
+.aviso-estado{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .imp-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
   gap:13px;margin:14px 0 18px}
+/* Ventana emergente al guardar un equipo: ticket, etiqueta y factura */
+.recepcion-bloque{border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface2);padding:16px;margin:0 0 14px}
+.recepcion-bloque>h3{margin:0 0 4px;font-size:16.5px}
+.recepcion-bloque>.meta{margin:0 0 13px}
+.recepcion-acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.recepcion-acciones .btn{flex:1 1 190px;min-height:48px}
+.impresora-box{margin-top:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:13px 14px}
+.impresora-box .field-wrap select{width:100%}
+.impresora-box .meta{margin:8px 0 0;line-height:1.55}
+.agregar-impresora{margin-top:11px}
+.agregar-impresora summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--teal)}
+.agregar-impresora-fila{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.agregar-impresora-fila input{flex:1 1 200px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface);min-height:44px}
+.agregar-impresora-fila .btn{flex:0 1 auto}
 [hidden]{display:none!important}
 /* ---------- Selector de tema y sesión ---------- */
 .tema-selector{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .tema-selector button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);
   border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;min-height:36px}
 .tema-selector button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(14,34,51,.16)}
-.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}
-.side-foot .tema-selector{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);align-self:flex-start}
-.side-foot .tema-selector button{color:var(--nav-ink)}
-.side-foot .tema-selector button.on{background:#fff;color:#0e2233}
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--nav-line);display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.side-foot .tema-selector{align-self:flex-start}
+.side-foot .tema-selector button{color:var(--muted)}
+.side-foot .tema-selector button.on{background:var(--surface);color:var(--ink)}
 .side-foot .quien{font-size:12.5px;color:var(--nav-ink);line-height:1.45}
-.side-foot .quien b{color:#fff}
-.btn.salir{background:transparent;border-color:rgba(255,255,255,.35);color:#fff;width:100%}
-.btn.salir:hover{border-color:#fff}
+.side-foot .quien b{color:var(--nav-strong)}
+.btn.salir{background:transparent;border-color:var(--nav-line);color:var(--nav-strong);width:100%}
+.btn.salir:hover{border-color:var(--muted)}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
 /* ---------- Bienvenida / inicio de sesión ---------- */
 body.en-bienvenida .sidebar,body.en-bienvenida .bottom-nav,body.en-bienvenida .topbar{display:none}
@@ -316,14 +346,19 @@ body.en-bienvenida .main{padding:0;max-width:none}
     background:var(--nav);padding:7px 6px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{background:none;border:0;color:var(--nav-ink);display:flex;flex-direction:column;align-items:center;gap:3px;
     font-size:11px;font-weight:700;padding:7px 2px;border-radius:10px;min-height:52px}
-  .bottom-nav button.on{color:#fff;background:rgba(255,255,255,.13)}
+  .bottom-nav{border-top:1px solid var(--nav-line)}
+  .bottom-nav button.on{color:var(--nav-strong);background:var(--nav-hover)}
 }
 @media print{
   .sidebar,.bottom-nav,.topbar,.page-head,.toolbar,.actions,.modal-foot,.x{display:none!important}
   .main{padding:0}.overlay{position:static;background:none}.modal{box-shadow:none;max-height:none}
+  body{background:#fff;color:#111}
+  .invoice,.etiqueta-recepcion,.barcode{background:#fff!important;color:#111!important;border-color:#ccc}
+  .invoice .muted,.etiqueta-recepcion .er-cliente,.etiqueta-recepcion .er-fecha{color:#444!important}
+  .total-line{border-top-color:#111}
 }
 </style>
-  <style data-hatch-cvm-bundle="" nonce="f3aed08be5b649ad9b574ee97f41c8d7"></style>
+  <style data-hatch-cvm-bundle="" nonce="c9db9ecc854b4571964ea546a208b0ba"></style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head>
 <body class="">
 <div class="layout">
@@ -355,7 +390,7 @@ body.en-bienvenida .main{padding:0;max-width:none}
 <div id="toast-root"></div>
 
 
-<script data-hatch-cvm-bundle="" nonce="f3aed08be5b649ad9b574ee97f41c8d7">(() => {
+<script data-hatch-cvm-bundle="" nonce="c9db9ecc854b4571964ea546a208b0ba">(() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1921,6 +1956,8 @@ ${v}`;
   } catch (e) {}
   if (t !== "claro" && t !== "oscuro") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
   __tunnel.setAttr(document.documentElement, "data-theme", t === "oscuro" ? "dark" : "light");
+  var m = document.getElementById("meta-tema");
+  if (m) __tunnel.setAttr(m, "content", t === "oscuro" ? "#0d141b" : "#edf0f3");
 })();
 ;
 "use strict";
@@ -2011,7 +2048,8 @@ var ICONS = {
   mas: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
   sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   luna: '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/>',
-  salir: '<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5M21 12H9"/>'
+  salir: '<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  mensaje: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/>'
 };
 function icon(name, size) {
   return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
@@ -2348,6 +2386,10 @@ function seed() {
       mensajePie: "¡Gracias por su confianza!",
       mostrarIcono: "si",
       garantiaDias: 90,
+      modoAvisoCliente: "importantes",
+      codigoPaisWhatsApp: "",
+      horarioRetiro: "",
+      mensajeRetiro: "",
       adminPassHash: "",
       adminPassSalt: ""
     },
@@ -2672,9 +2714,19 @@ function equiposPorSerie(serie, excluirId) {
     return e.id !== excluirId && normSerie(e.serie) === n;
   });
 }
-function waLink(tel, texto) {
+function telefonoWhatsApp(tel) {
   var n = normTel(tel);
-  return "https://wa.me/" + n + "?text=" + encodeURIComponent(texto);
+  if (n.indexOf("00") === 0) n = n.slice(2);
+  if (n.length === 10 && /^(809|829|849)/.test(n)) return "1" + n;
+  var codigo = normTel((db.ajustes || {}).codigoPaisWhatsApp).slice(0, 4);
+  if (codigo && n.length <= 10 && n.indexOf(codigo) !== 0) {
+    if (n.charAt(0) === "0") n = n.slice(1);
+    return codigo + n;
+  }
+  return n;
+}
+function waLink(tel, texto) {
+  return "https://wa.me/" + telefonoWhatsApp(tel) + "?text=" + encodeURIComponent(texto);
 }
 function contactosWA(c) {
   var out = [];
@@ -2695,37 +2747,75 @@ function telefonosTexto(c) {
     return i === 0 ? x.tel : "WhatsApp 2: " + x.tel + (x.nombre ? " (" + x.nombre + ")" : "");
   }).join(" \u00B7 ");
 }
-function waBotones(c, texto, clase, base) {
+function waBotones(c, texto, clase, base, aviso) {
   var cs = contactosWA(c);
   clase = clase || "btn small teal";
   base = base || "WhatsApp";
   if (!cs.length) return "";
   return cs.map(function (x, i) {
     var lab = cs.length === 1 ? base : base + " " + (i + 1) + (i === 1 && x.nombre ? " \u00B7 " + x.nombre : "");
-    return '<a class="' + clase + '" target="_blank" rel="noopener" title="' + esc(x.tel) + '" href="' + waLink(x.tel, texto) + '">' + esc(lab) + "</a>";
+    var attrs = aviso ? ' data-act="aviso-whatsapp" data-id="' + esc(aviso.equipoId) + '" data-estado="' + esc(aviso.estado) + '" data-tel="' + esc(x.tel) + '"' : "";
+    return '<a class="' + clase + '" target="_blank" rel="noopener" title="WhatsApp ' + esc(x.tel) + '"' + attrs + ' href="' + waLink(x.tel, texto) + '">' + icon("mensaje", 17) + esc(lab) + "</a>";
   }).join("");
+}
+var ESTADOS_AVISO_IMPORTANTES = ["Esperando presupuesto", "Listo para entregar", "No se pudo"];
+function modoAvisoCliente() {
+  var m = (db.ajustes || {}).modoAvisoCliente;
+  return ["importantes", "todos", "solo-listo", "no"].indexOf(m) >= 0 ? m : "importantes";
+}
+function debeAvisarCliente(estado) {
+  var m = modoAvisoCliente();
+  if (m === "no") return false;
+  if (m === "todos") return ESTADOS.indexOf(estado) >= 0;
+  if (m === "solo-listo") return estado === "Listo para entregar";
+  return ESTADOS_AVISO_IMPORTANTES.indexOf(estado) >= 0;
+}
+function avisoPendiente(eq) {
+  return !!(eq && debeAvisarCliente(eq.estado) && !(eq.ultimoAviso && eq.ultimoAviso.estado === eq.estado));
+}
+function ultimoAvisoTexto(eq) {
+  if (!eq || !eq.ultimoAviso || !eq.ultimoAviso.estado) return "";
+  return "Último aviso confirmado al cliente: " + eq.ultimoAviso.estado + (eq.ultimoAviso.fecha ? " · " + fmtDate(eq.ultimoAviso.fecha) : "");
+}
+function avisoAbiertoTexto(eq) {
+  if (!eq || !eq.avisoAbierto || eq.avisoAbierto.estado !== eq.estado || eq.ultimoAviso && eq.ultimoAviso.estado === eq.estado) return "";
+  return "WhatsApp abierto para avisar: " + eq.avisoAbierto.estado + (eq.avisoAbierto.fecha ? " · " + fmtDate(eq.avisoAbierto.fecha) : "") + ". Falta confirmar que el mensaje se envió.";
+}
+function etiquetaBotonAviso(estado) {
+  if (estado === "Listo para entregar") return "Enviar aviso: listo para retirar";
+  if (estado === "Esperando presupuesto") return "Enviar presupuesto por WhatsApp";
+  if (estado === "No se pudo") return "Avisar que puede retirar su equipo";
+  return "Avisar por WhatsApp";
 }
 function miniEquipoHTML(eq) {
   var c = cliente(eq.clienteId);
   return '<div class="row-card"><div class="grow"><h3>' + esc(eq.equipo) + " " + esc(eq.marca) + " " + esc(eq.modelo) + ' <span class="mono meta">' + esc(eq.id) + '</span></h3><div class="meta">' + esc(c.nombre) + " \u00B7 Ingreso " + fmtDate(eq.fecha) + (eq.serie ? " \u00B7 Serie " + esc(eq.serie) : "") + "<br>Falla: " + esc(eq.falla || "\u2014") + (eq.diagnostico ? "<br>Diagn\u00F3stico: " + esc(eq.diagnostico) : "") + "</div></div>" + estadoChip(eq.estado) + '<button class="btn small" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Ver ficha</button></div>';
 }
-function waMensaje(eq) {
-  var c = cliente(eq.clienteId);
-  var base = "Hola " + c.nombre.split(" ")[0] + ", te escribo del taller por tu " + eq.equipo + " " + eq.marca + " " + eq.modelo + " (orden " + eq.id + "). ";
+function waMensaje(eq, estadoForzado) {
+  var c = cliente(eq.clienteId),
+    a = db.ajustes || {};
+  var estado = estadoForzado || eq.estado;
+  var nombreEquipo = [eq.equipo, eq.marca, eq.modelo].filter(function (x) {
+    return String(x || "").trim();
+  }).join(" ");
+  var primerNombre = String(c.nombre || "").split(" ")[0];
+  if (!primerNombre || primerNombre === "Sin") primerNombre = "cliente";
+  var base = "Hola " + primerNombre + ", te escribimos de " + nombreLocal() + " por tu " + nombreEquipo + " (orden " + eq.id + "). ";
+  var retiro = "Ya lo puedes pasar a retirar por " + nombreLocal() + (a.direccion ? " (" + a.direccion + ")" : "") + (a.horarioRetiro ? ". Horario de retiro: " + a.horarioRetiro : "") + ".";
   var m = {
-    "Recibido": base + "Ya recibimos tu equipo y quedó registrado. Te avisamos cuando termine el diagnóstico.",
-    "En diagnóstico": base + "Tu equipo está en diagnóstico. En cuanto tengamos el resultado te escribimos.",
-    "Esperando presupuesto": base + "Terminamos el diagnóstico: " + (eq.diagnostico || "") + " El presupuesto de la reparación es " + money(eq.presupuesto) + ". ¿Nos confirmas si lo reparamos?",
-    "En proceso": base + "Tu equipo está en proceso. Te avisamos apenas avance.",
-    "En reparación": base + "Tu equipo ya está en reparación. Te avisamos apenas esté listo.",
-    "Esperando pieza": base + "Estamos esperando una pieza para terminar tu equipo. Te avisamos cuando llegue.",
-    "Listo para entregar": base + "¡Tu equipo está listo para entregar! El total es " + money(eq.presupuesto) + ". Puedes pasar a recogerlo cuando gustes.",
-    "No se pudo": base + "Lamentablemente no se pudo reparar tu equipo. Escríbenos para coordinar la devolución o ver otra opción.",
-    "Devuelto": base + "Tu equipo te fue devuelto. Cualquier cosa, escríbenos.",
-    "Entregado": base + "Gracias por tu confianza. Cualquier cosa con tu equipo, escríbenos.",
+    "Recibido": base + "Ya recibimos tu equipo y quedó registrado. Te avisaremos por aquí cuando termine el diagnóstico.",
+    "En diagnóstico": base + "Tu equipo está en diagnóstico. En cuanto tengamos el resultado y el presupuesto te escribimos por aquí.",
+    "Esperando presupuesto": base + "Terminamos el diagnóstico." + (eq.diagnostico ? "\nDiagnóstico: " + eq.diagnostico : "") + (Number(eq.presupuesto) > 0 ? "\nPresupuesto de la reparación: " + money(eq.presupuesto) + "." : "") + "\n¿Nos confirmas si lo reparamos?",
+    "En proceso": base + "Tu equipo está en proceso. Te avisaremos apenas avance.",
+    "En reparación": base + "Tu equipo ya está en reparación. Te avisaremos apenas esté listo para retirar.",
+    "Esperando pieza": base + "Estamos esperando una pieza para terminar tu equipo. Te avisaremos cuando llegue y quede listo.",
+    "Listo para entregar": base + "¡Tu equipo ya está listo! " + retiro + (Number(eq.presupuesto) > 0 ? "\nTotal a pagar: " + money(eq.presupuesto) + "." : "") + (a.mensajeRetiro ? "\n" + a.mensajeRetiro : ""),
+    "No se pudo": base + "Lamentablemente no se pudo reparar tu equipo. " + retiro + " Si quieres, escríbenos para ver otra opción.",
+    "Devuelto": base + "Tu equipo ya te fue devuelto. Cualquier cosa, escríbenos por aquí.",
+    "Entregado": base + "Gracias por tu confianza. Cualquier cosa con tu equipo, escríbenos por aquí.",
     "Scrap / para piezas": base + "Tu equipo quedó registrado para scrap / piezas, como acordamos."
   };
-  return m[eq.estado] || base + "El estado de tu equipo es: " + eq.estado + ".";
+  return m[estado] || base + "El estado de tu equipo es: " + estado + ".";
 }
 var C39 = {
   "0": "000110100",
@@ -2777,7 +2867,7 @@ function barcodeSVG(code, height) {
     var pat = C39[txt[i]] || C39["-"];
     for (var j = 0; j < 9; j++) {
       var w = pat[j] === "1" ? 3 : 1.4;
-      if (j % 2 === 0) rects += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w + '" height="' + (height || 64) + '" fill="#111"/>';
+      if (j % 2 === 0) rects += '<rect x="' + x.toFixed(1) + '" y="0" width="' + w + '" height="' + (height || 64) + '" fill="currentColor"/>';
       x += w;
     }
     x += 1.4;
@@ -2797,6 +2887,8 @@ function temaActual() {
 }
 function aplicarTema(tema) {
   __tunnel.setAttr(document.documentElement, "data-theme", tema === "oscuro" ? "dark" : "light");
+  var metaTema = document.getElementById("meta-tema");
+  if (metaTema) __tunnel.setAttr(metaTema, "content", tema === "oscuro" ? "#0d141b" : "#edf0f3");
   try {
     localStorage.setItem("gestion-taller-tema", tema);
   } catch (e) {}
@@ -2959,6 +3051,7 @@ function render() {
     window.scrollTo(0, 0);
     return;
   }
+  if (ui.view === "ajustes" || ui.view === "copia") prepararGoogleDrive();
   var fn = {
     inicio: vInicio,
     equipos: vEquipos,
@@ -3002,6 +3095,12 @@ function vInicio() {
   var recientes = db.equipos.slice().sort(function (a, b) {
     return b.fecha < a.fecha ? -1 : 1;
   }).slice(0, 5);
+  var avisosPendientes = db.equipos.filter(avisoPendiente).sort(function (a, b) {
+    var pa = a.estado === "Listo para entregar" ? 0 : 1,
+      pb = b.estado === "Listo para entregar" ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return b.fecha < a.fecha ? -1 : 1;
+  });
   var avisoSesion = "";
   if (nube.user && nube.pendienteCrear) {
     avisoSesion = '<div class="notice warn" style="margin-bottom:18px">' + '<p style="margin:0;font-weight:700">Es la primera vez con tu usuario de propietario. ¿Cómo quieres empezar tu taller?</p>' + '<p class="meta" style="margin:6px 0 0">Si tienes un respaldo exportado de la versión anterior, impórtalo primero en Membresías y enlace y luego toca “Guardar lo que tengo en pantalla”.</p>' + '<div class="modal-foot"><button class="btn primary" data-act="fb-crear-vacio">Empezar taller vacío</button>' + '<button class="btn" data-act="fb-crear-actual">Guardar lo que tengo en pantalla</button></div></div>';
@@ -3019,7 +3118,9 @@ function vInicio() {
     return f.fecha >= daysAgo(7);
   }).reduce(function (s, f) {
     return s + f.total;
-  }, 0)) + '</div><div class="sub">' + db.clientes.length + ' clientes registrados</div></div>' + "</div>" + '<h2 class="sec">Accesos rápidos</h2><div class="quick">' + '<button data-act="nuevo-equipo">' + icon("equipos", 24) + 'Recibir equipo<span>Con fotos de recepción y etiqueta para pegar al equipo</span></button>' + '<button data-act="goto" data-view="boardview">' + icon("boardview", 24) + 'Subir boardview .brd<span>Desglosa las piezas y busca por valor</span></button>' + '<button data-act="nueva-factura">' + icon("facturas", 24) + 'Nueva factura<span>Para imprimir o enviar por WhatsApp</span></button>' + (esLimitado() ? '<button data-act="goto" data-view="escaner">' + icon("escaner", 24) + 'Escáner<span>Busca un equipo por su ticket o serie</span></button>' : puedeVerMembresias() ? '<button data-act="goto" data-view="nube">' + icon("nube", 24) + 'Membresías y enlace<span>Quién entra, hasta cuándo, y tu dirección para compartir</span></button>' : '<button data-act="goto" data-view="ajustes">' + icon("ajustes", 24) + 'Ajustes<span>Factura, etiqueta, copia de seguridad y usuarios</span></button>') + "</div>" + (bajos.length ? '<h2 class="sec">Aviso de stock mínimo</h2><div class="list">' + bajos.map(function (p) {
+  }, 0)) + '</div><div class="sub">' + db.clientes.length + ' clientes registrados</div></div>' + "</div>" + '<h2 class="sec">Accesos rápidos</h2><div class="quick">' + '<button data-act="nuevo-equipo">' + icon("equipos", 24) + 'Recibir equipo<span>Con fotos de recepción y etiqueta para pegar al equipo</span></button>' + '<button data-act="goto" data-view="boardview">' + icon("boardview", 24) + 'Subir boardview .brd<span>Desglosa las piezas y busca por valor</span></button>' + '<button data-act="nueva-factura">' + icon("facturas", 24) + 'Nueva factura<span>Para imprimir o enviar en PDF por WhatsApp</span></button>' + (esLimitado() ? '<button data-act="goto" data-view="escaner">' + icon("escaner", 24) + 'Escáner<span>Busca un equipo por su ticket o serie</span></button>' : puedeVerMembresias() ? '<button data-act="goto" data-view="nube">' + icon("nube", 24) + 'Membresías y enlace<span>Quién entra, hasta cuándo, y tu dirección para compartir</span></button>' : '<button data-act="goto" data-view="ajustes">' + icon("ajustes", 24) + 'Ajustes<span>Factura, etiqueta, copia de seguridad y usuarios</span></button>') + "</div>" + (avisosPendientes.length ? '<h2 class="sec">Avisos al cliente pendientes (' + avisosPendientes.length + ')</h2><p class="meta" style="margin:-4px 0 12px">' + 'Equipos cuyo estado todavía no se le confirmó al cliente. Toca el botón, envía el mensaje en su WhatsApp y luego toca «Ya lo envié»; si está listo, el mensaje le dice que ya lo puede pasar a retirar.</p>' + '<div class="list">' + avisosPendientes.slice(0, 5).map(function (e) {
+    return equipoRow(e);
+  }).join("") + "</div>" + (avisosPendientes.length > 5 ? '<p class="meta" style="margin-top:10px">Y ' + (avisosPendientes.length - 5) + ' aviso(s) más en la pestaña Equipos.</p>' : "") : "") + (bajos.length ? '<h2 class="sec">Aviso de stock mínimo</h2><div class="list">' + bajos.map(function (p) {
     return '<div class="row-card"><div class="grow"><h3>' + esc(p.nombre) + ' <span class="mono meta">' + esc(p.valor) + '</span></h3>' + '<div class="meta">' + esc(p.id) + " · " + esc(p.ubicacion) + " · Proveedor: " + esc(p.proveedor) + '</div></div>' + '<span class="chip ' + (p.stock === 0 ? "bad" : "warn") + '">Quedan ' + p.stock + " / mínimo " + p.minimo + "</span>" + '<button class="btn small" data-act="nueva-compra" data-sku="' + esc(p.id) + '">Pedir más</button></div>';
   }).join("") + "</div>" : "") + '<h2 class="sec">Equipos por estado</h2><div style="display:flex;gap:8px;flex-wrap:wrap">' + porEstado + "</div>" + '<h2 class="sec">Equipos recientes</h2><div class="list">' + recientes.map(function (e) {
     return equipoRow(e);
@@ -3041,7 +3142,10 @@ function equipoRow(eq, conHistorial) {
       return esc(e.id) + " " + esc(e.equipo) + " " + esc(e.modelo) + " \u2014 " + esc(e.falla);
     }).join(" \u00B7 ") : "") + "</div>";
   }
-  return '<div class="row-card"><div class="grow"><h3>' + esc(eq.equipo) + " " + esc(eq.marca) + " " + esc(eq.modelo) + ' <span class="mono meta">' + esc(eq.id) + '</span></h3><div class="meta">' + esc(c.nombre) + " \u00B7 " + esc(eq.falla) + "<br>Ingreso " + fmtDate(eq.fecha) + " \u00B7 " + esc(eq.ubicacion) + (eq.serie ? " \u00B7 Serie " + esc(eq.serie) : "") + (eq.presupuesto ? " \u00B7 Presupuesto " + money(eq.presupuesto) : "") + "</div>" + '<div style="margin-top:7px"><span class="chip">' + esc(eq.tipo || "Reparación") + "</span></div>" + miniDotsHTML(eq) + hist + "</div>" + estadoChip(eq.estado) + '<button class="btn small" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Ver ficha</button>' + waBotones(c, waMensaje(eq)) + "</div>";
+  return '<div class="row-card"><div class="grow"><h3>' + esc(eq.equipo) + " " + esc(eq.marca) + " " + esc(eq.modelo) + ' <span class="mono meta">' + esc(eq.id) + '</span></h3><div class="meta">' + esc(c.nombre) + " \u00B7 " + esc(eq.falla) + "<br>Ingreso " + fmtDate(eq.fecha) + " \u00B7 " + esc(eq.ubicacion) + (eq.serie ? " \u00B7 Serie " + esc(eq.serie) : "") + (eq.presupuesto ? " \u00B7 Presupuesto " + money(eq.presupuesto) : "") + "</div>" + '<div style="margin-top:7px;display:flex;gap:7px;flex-wrap:wrap"><span class="chip">' + esc(eq.tipo || "Reparación") + "</span>" + (eq.ultimoAviso && eq.ultimoAviso.estado === eq.estado ? '<span class="chip ok">Cliente avisado' + (eq.ultimoAviso.fecha ? " " + fmtDate(eq.ultimoAviso.fecha) : "") + "</span>" : avisoPendiente(eq) ? '<span class="chip warn">' + (eq.avisoAbierto && eq.avisoAbierto.estado === eq.estado ? "WhatsApp abierto: falta confirmar el envío" : "Aviso al cliente pendiente") + "</span>" : "") + "</div>" + miniDotsHTML(eq) + hist + "</div>" + estadoChip(eq.estado) + '<button class="btn small" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Ver ficha</button>' + waBotones(c, waMensaje(eq), "btn small teal", etiquetaBotonAviso(eq.estado), {
+    equipoId: eq.id,
+    estado: eq.estado
+  }) + (eq.avisoAbierto && eq.avisoAbierto.estado === eq.estado && !(eq.ultimoAviso && eq.ultimoAviso.estado === eq.estado) ? '<button class="btn small primary" data-act="confirmar-aviso-enviado" data-id="' + esc(eq.id) + '">Ya lo envié</button>' : "") + "</div>";
 }
 function vEquipos() {
   var lista = db.equipos.filter(function (e) {
@@ -3412,7 +3516,7 @@ function garantiaDefecto() {
 }
 function facturaRow(f) {
   var c = cliente(f.clienteId);
-  return '<div class="row-card"><div class="grow"><h3>' + esc(f.id) + " · " + esc(f.concepto) + '</h3><div class="meta">' + esc(c.nombre) + " · " + fmtDate(f.fecha) + " · " + esc(f.metodo) + (f.equipoId ? " · Orden " + esc(f.equipoId) : "") + (garantiaTexto(f) ? "<br>" + esc(garantiaTexto(f)) : "") + "</div></div>" + '<b>' + money(f.total) + '</b><span class="chip ' + (f.estado === "Pagada" ? "ok" : "warn") + '">' + esc(f.estado) + "</span>" + '<button class="btn small" data-act="ver-factura" data-id="' + esc(f.id) + '">Ver / imprimir</button>' + '<button class="btn small" data-act="editar-factura" data-id="' + esc(f.id) + '">Editar</button>' + waBotones(c, facturaTexto(f)) + "</div>";
+  return '<div class="row-card"><div class="grow"><h3>' + esc(f.id) + " · " + esc(f.concepto) + '</h3><div class="meta">' + esc(c.nombre) + " · " + fmtDate(f.fecha) + " · " + esc(f.metodo) + (f.equipoId ? " · Orden " + esc(f.equipoId) : "") + (garantiaTexto(f) ? "<br>" + esc(garantiaTexto(f)) : "") + "</div></div>" + '<b>' + money(f.total) + '</b><span class="chip ' + (f.estado === "Pagada" ? "ok" : "warn") + '">' + esc(f.estado) + "</span>" + '<button class="btn small" data-act="ver-factura" data-id="' + esc(f.id) + '">Ver / imprimir</button>' + '<button class="btn small" data-act="editar-factura" data-id="' + esc(f.id) + '">Editar</button>' + botonesFacturaPDF(f, "btn small teal") + waBotones(c, facturaTexto(f), "btn small", "WhatsApp (texto)") + "</div>";
 }
 function facturaTexto(f) {
   var c = cliente(f.clienteId);
@@ -3425,7 +3529,7 @@ function vFacturas() {
   var lista = db.facturas.filter(function (f) {
     return matchQ(f.id + " " + f.concepto + " " + cliente(f.clienteId).nombre);
   });
-  return head("Facturas y ventas", "Área de ventas: factura por equipo o venta libre, para imprimir o enviar por WhatsApp. Descuenta las piezas del stock.", '<button class="btn primary" data-act="nueva-factura">+ Nueva factura</button>') + searchBar("Buscar factura, cliente o concepto") + (lista.length ? '<div class="list">' + lista.map(facturaRow).join("") + "</div>" : '<div class="empty"><b>Sin facturas</b>Crea la primera con el botón de arriba.</div>');
+  return head("Facturas y ventas", "Área de ventas: factura por equipo o venta libre, para imprimir o enviar en PDF por WhatsApp. Descuenta las piezas del stock.", '<button class="btn primary" data-act="nueva-factura">+ Nueva factura</button>') + searchBar("Buscar factura, cliente o concepto") + (lista.length ? '<div class="list">' + lista.map(facturaRow).join("") + "</div>" : '<div class="empty"><b>Sin facturas</b>Crea la primera con el botón de arriba.</div>');
 }
 function vCompras() {
   var comprasFiltradas = db.compras.filter(function (c) {
@@ -3513,7 +3617,10 @@ function buscarCodigo(code) {
   if (!box) return;
   if (eq) {
     var c = cliente(eq.clienteId);
-    __tunnel.setInnerHTML(box, '<div class="notice"><b>' + esc(eq.id) + " · " + esc(eq.equipo) + " " + esc(eq.marca) + " " + esc(eq.modelo) + "</b>" + "Estado: " + estadoChip(eq.estado) + "<br>Cliente: " + esc(c.nombre) + " · " + esc(telefonosTexto(c)) + "<br>Falla: " + esc(eq.falla) + "<br>Ubicación del cliente: " + esc(c.direccion) + (c.ciudad ? ", " + esc(c.ciudad) : "") + "<br>Ubicación en el taller: " + esc(eq.ubicacion) + "</div>" + '<div class="modal-foot"><button class="btn primary" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Abrir ficha e historial</button>' + waBotones(c, waMensaje(eq), "btn teal", "WhatsApp al cliente") + "</div>", "innerHTML");
+    __tunnel.setInnerHTML(box, '<div class="notice"><b>' + esc(eq.id) + " · " + esc(eq.equipo) + " " + esc(eq.marca) + " " + esc(eq.modelo) + "</b>" + "Estado: " + estadoChip(eq.estado) + "<br>Cliente: " + esc(c.nombre) + " · " + esc(telefonosTexto(c)) + "<br>Falla: " + esc(eq.falla) + "<br>Ubicación del cliente: " + esc(c.direccion) + (c.ciudad ? ", " + esc(c.ciudad) : "") + "<br>Ubicación en el taller: " + esc(eq.ubicacion) + "</div>" + '<div class="modal-foot"><button class="btn primary" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Abrir ficha e historial</button>' + waBotones(c, waMensaje(eq), "btn teal", etiquetaBotonAviso(eq.estado), {
+      equipoId: eq.id,
+      estado: eq.estado
+    }) + "</div>", "innerHTML");
   } else if (pz) {
     __tunnel.setInnerHTML(box, '<div class="notice"><b>' + esc(pz.id) + " · " + esc(pz.nombre) + "</b>Valor: " + esc(pz.valor || "—") + "<br>Stock: " + pz.stock + " (mínimo " + pz.minimo + ")" + (pz.stock <= pz.minimo ? " — ¡en stock mínimo!" : "") + "<br>Ubicación: " + esc(pz.ubicacion) + "<br>Proveedor: " + esc(pz.proveedor) + " · Costo " + money(pz.costo) + "</div>" + '<div class="modal-foot"><button class="btn primary" data-act="nueva-compra" data-sku="' + esc(pz.id) + '">Pedir más</button></div>', "innerHTML");
   } else {
@@ -3607,6 +3714,10 @@ function ajustesDefecto() {
     mensajePie: "¡Gracias por su confianza!",
     mostrarIcono: "si",
     garantiaDias: 90,
+    modoAvisoCliente: "importantes",
+    codigoPaisWhatsApp: "",
+    horarioRetiro: "",
+    mensajeRetiro: "",
     adminPassHash: "",
     adminPassSalt: "",
     etiqueta: etiquetaDefecto(),
@@ -3733,12 +3844,23 @@ function normalizarDB() {
     eq.checklist = Object.assign(checklistSegunEstado(eq), eq.checklist || {});
     eq.historial = eq.historial || [];
     eq.fotos = eq.fotos || [];
+    ["ultimoAviso", "avisoAbierto"].forEach(function (k) {
+      if (eq[k] && typeof eq[k] === "object" && eq[k].estado) eq[k] = {
+        estado: String(eq[k].estado),
+        fecha: String(eq[k].fecha || ""),
+        telefono: String(eq[k].telefono || "")
+      };else delete eq[k];
+    });
   });
   db.docs.forEach(function (d) {
     if (!Array.isArray(d.componentes)) d.componentes = [];
     if (!Array.isArray(d.redes)) d.redes = [];
   });
   db.ajustes = Object.assign(ajustesDefecto(), db.ajustes || {});
+  if (["importantes", "todos", "solo-listo", "no"].indexOf(db.ajustes.modoAvisoCliente) < 0) db.ajustes.modoAvisoCliente = "importantes";
+  db.ajustes.codigoPaisWhatsApp = String(db.ajustes.codigoPaisWhatsApp || "").replace(/\D/g, "").slice(0, 4);
+  db.ajustes.horarioRetiro = String(db.ajustes.horarioRetiro || "");
+  db.ajustes.mensajeRetiro = String(db.ajustes.mensajeRetiro || "");
   db.ajustes.etiqueta = Object.assign(etiquetaDefecto(), db.ajustes.etiqueta || {});
   if (!Array.isArray(db.ajustes.impresoras)) db.ajustes.impresoras = [];
   db.ajustes.impresoras = db.ajustes.impresoras.filter(function (p) {
@@ -3917,7 +4039,7 @@ function cuentasCopiaHTML() {
   }).join("") + "</div></section>";
 }
 function panelServicioCopia() {
-  if (copia.servicio === "google") return '<div class="notice"><b>Sin pegar ningún código</b>' + 'Toca <b>Iniciar sesión con Google Drive</b>: se abre la ventana de Google, entras con tu cuenta y aceptas el permiso. ' + 'En cuanto conecte, la copia se crea y se sube sola a tu Drive, en la carpeta «' + esc(copia.carpeta) + '», y seguirá subiendo tras cada cambio mientras la app esté abierta. ' + 'Solo se pide permiso para los archivos creados por esta app. La sesión de Google en esta página dura cerca de una hora; si vence, toca iniciar sesión otra vez y la copia pendiente se sube sola.</div>' + '<div class="copia-acciones"><button class="btn teal" type="button" data-act="copia-conectar">Iniciar sesión con Google Drive y crear copia</button>' + '<button class="btn" type="button" data-act="copia-desconectar">Desconectar</button></div>';
+  if (copia.servicio === "google") return '<div class="notice"><b>Sin pegar ningún código</b>' + 'Toca <b>Iniciar sesión con Google Drive</b>: se abre la ventana de Google, entras con tu cuenta y aceptas el permiso. ' + 'En cuanto conecte, la copia se crea y se sube sola a tu Drive, en la carpeta «' + esc(copia.carpeta) + '», y seguirá subiendo tras cada cambio mientras la app esté abierta. ' + 'Solo se pide permiso para los archivos creados por esta app. La sesión de Google en esta página dura cerca de una hora; si vence, toca iniciar sesión otra vez y la copia pendiente se sube sola.</div>' + '<div class="copia-acciones"><button class="btn teal" type="button" data-act="copia-conectar">Iniciar sesión con Google Drive y crear copia</button>' + '<button class="btn" type="button" data-act="copia-google-redirect">Si no se abre la ventana: entrar con Google en esta pestaña</button>' + '<button class="btn" type="button" data-act="copia-desconectar">Desconectar</button></div>';
   if (copia.servicio === "onedrive") return '<div class="notice warn"><b>Microsoft pide un registro previo, una sola vez</b>' + 'OneDrive no permite que una página abra el login de Hotmail/Outlook y suba archivos sin que el dueño registre antes la aplicación en Microsoft. ' + 'Por eso aquí no basta tocar iniciar sesión como en Google Drive. Si igual quieres OneDrive, abre la configuración avanzada de abajo y sigue los pasos una sola vez; después el botón ya abre el login de Microsoft y la copia se sube sola.</div>' + '<details class="desplegable" id="copia-ms-avanzada" style="margin-top:14px"><summary>Configuración avanzada de OneDrive (solo el dueño, una sola vez)</summary>' + '<div class="fields" style="margin-top:14px">' + '<div class="field-wrap full"><label for="copia-ms-client">Código de aplicación de Microsoft (Application ID)</label>' + '<input id="copia-ms-client" autocomplete="off" placeholder="Ej. 00000000-0000-0000-0000-000000000000" value="' + esc(copia.msClientId) + '"></div>' + '<div class="field-wrap full"><label for="copia-ms-redirect">URI de redirección registrada en Microsoft</label>' + '<input id="copia-ms-redirect" autocomplete="off" placeholder="https://centrotecnico.netlify.app/" value="' + esc(copia.msRedirectUri) + '"></div></div>' + '<ol class="steps"><li>En Microsoft Entra / Azure registra una aplicación para cuentas personales y de trabajo.</li>' + '<li>En Autenticación agrega plataforma <b>Aplicación de una sola página (SPA)</b> con la misma URI de redirección de arriba: <span class="mono">' + esc(copia.msRedirectUri) + '</span>. Si tu enlace es otro, escribe ese enlace en el campo y registra el mismo en Microsoft.</li>' + '<li>En permisos de Microsoft Graph agrega el permiso delegado <b>Files.ReadWrite</b>, pega aquí el código de aplicación y toca <b>Iniciar sesión con OneDrive</b>. Al conectar, tu copia se crea y se sube automáticamente.</li></ol></details>' + '<div class="copia-acciones"><button class="btn teal" type="button" data-act="copia-conectar">Iniciar sesión con OneDrive y crear copia</button>' + '<button class="btn" type="button" data-act="copia-desconectar">Desconectar</button></div>';
   if (copia.servicio === "mega") return '<div class="fields">' + '<div class="field-wrap"><label for="copia-mega-email">Correo de MEGA</label>' + '<input id="copia-mega-email" type="email" autocomplete="username" placeholder="tu@correo.com" value="' + esc(copia.megaEmail) + '"></div>' + '<div class="field-wrap"><label for="copia-mega-pass">Contraseña de MEGA</label>' + '<input id="copia-mega-pass" type="password" autocomplete="current-password" placeholder="' + (copiaSecretos.megaPass ? "Contraseña ya escrita en esta sesión" : "Tu contraseña de MEGA") + '"></div></div>' + '<div class="notice warn" style="margin-top:14px"><b>MEGA no tiene un botón oficial de acceso para esta página</b>' + 'Se usa una biblioteca no oficial que se carga solo al conectar. Al iniciar sesión, tu copia se crea y se sube automáticamente. Tu contraseña va directo a MEGA y no se guarda en este equipo salvo que elijas recordarla abajo. Si no te convence, usa Google Drive, OneDrive o tu nube personalizada.</div>' + '<div class="copia-acciones"><button class="btn teal" type="button" data-act="copia-conectar">Iniciar sesión con MEGA y crear copia</button>' + '<button class="btn" type="button" data-act="copia-desconectar">Desconectar</button></div>';
   return '<div class="fields">' + '<div class="field-wrap"><label for="copia-webdav-tipo">Tipo de nube personalizada</label>' + '<select id="copia-webdav-tipo">' + '<option value="yandex" ' + (copia.webdavTipo === "yandex" ? "selected" : "") + '>Yandex Disk (WebDAV)</option>' + '<option value="otra" ' + (copia.webdavTipo !== "yandex" ? "selected" : "") + '>Otra nube WebDAV (Nextcloud, tu servidor…)</option>' + '</select></div>' + '<div class="field-wrap"><label for="copia-webdav-nombre">Nombre de tu nube</label>' + '<input id="copia-webdav-nombre" placeholder="Ej. Yandex Disk" value="' + esc(copia.webdavNombre) + '"></div>' + '<div class="field-wrap full"><label for="copia-webdav-url">Dirección WebDAV</label>' + '<input id="copia-webdav-url" autocomplete="off" placeholder="https://webdav.yandex.ru" value="' + esc(copia.webdavUrl) + '"></div>' + '<div class="field-wrap"><label for="copia-webdav-usuario">Usuario / login de la nube</label>' + '<input id="copia-webdav-usuario" autocomplete="username" placeholder="Tu usuario de Yandex" value="' + esc(copia.webdavUsuario) + '"></div>' + '<div class="field-wrap"><label for="copia-webdav-pass">Contraseña de aplicación</label>' + '<input id="copia-webdav-pass" type="password" autocomplete="current-password" placeholder="' + (copiaSecretos.webdavPass ? "Contraseña ya escrita en esta sesión" : "Contraseña de aplicación") + '"></div></div>' + '<ol class="steps"><li>En Yandex crea una <b>contraseña de aplicación</b> para WebDAV en Yandex ID → Seguridad → Contraseñas de aplicación. No uses tu contraseña principal.</li>' + '<li>Dirección de Yandex Disk: <span class="mono">https://webdav.yandex.ru</span>. Yandex puede pedir un plan Yandex 360 para WebDAV.</li>' + '<li>Algunas nubes bloquean subidas directas desde una página web (CORS). Toca <b>iniciar sesión</b>: al conectar, tu copia se crea y se sube automáticamente; si el navegador bloquea la subida, la copia local igual queda guardada y puedes descargarla para subirla a mano.</li></ol>' + '<div class="copia-acciones"><button class="btn teal" type="button" data-act="copia-conectar">Iniciar sesión con ' + esc(nombreServicioCopia()) + ' y crear copia</button>' + '<button class="btn" type="button" data-act="copia-desconectar">Olvidar contraseña</button></div>';
@@ -4405,6 +4527,8 @@ function procesarUsuario(user) {
     recordarUsuarioLogin(usuario, "", false);
   }
   cargarAjustesCopia();
+  aplicarTokenGoogleRedirect();
+  prepararGoogleDrive();
   if (usuario === nube.adminUsuario) {
     nube.cuentaPropietarioCreada = true;
     guardarConfigLocal();
@@ -5690,40 +5814,162 @@ function guardarTokenGoogle(token, segundos) {
 function errorGoogleDrive(e) {
   var code = e && e.code || "";
   if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return new Error("Cerraste la ventana de Google antes de terminar. Toca iniciar sesión otra vez cuando quieras.");
-  if (code === "auth/popup-blocked") return new Error("El navegador bloqueó la ventana de Google. Permite las ventanas emergentes para este sitio y toca iniciar sesión otra vez.");
+  if (code === "auth/popup-blocked") return new Error("El navegador bloqueó la ventana de Google. Toca «Si no se abre la ventana: entrar con Google en esta pestaña», o permite las ventanas emergentes para este sitio y toca iniciar sesión otra vez.");
+  if (code === "auth/web-storage-unsupported") return new Error("Este navegador no deja guardar la sesión de Google (cookies o almacenamiento bloqueados). Abre tu enlace en Chrome, permite las cookies de este sitio y toca iniciar sesión otra vez.");
+  if (code === "auth/network-request-failed") return new Error("No hubo conexión con Google. Revisa tu internet y toca iniciar sesión otra vez.");
   if (code === "auth/operation-not-allowed") return new Error("Falta activar Google en tu Firebase (una sola vez): Firebase → Authentication → Método de acceso → Google → Habilitar. No tienes que pegar ningún código aquí.");
-  if (code === "auth/unauthorized-domain") return new Error("Firebase no autorizó este dominio para entrar con Google: Firebase → Authentication → Configuración → Dominios autorizados → agrega tu enlace publicado.");
+  if (code === "auth/unauthorized-domain") return new Error("Firebase no autorizó este dominio para entrar con Google: Firebase → Authentication → Configuración → Dominios autorizados → agrega " + (window.location && location.hostname ? location.hostname : "tu enlace publicado") + ".");
   if (e instanceof Error && !code) return e;
   return new Error("Google no dio acceso a Drive. Inténtalo otra vez." + (code ? " (" + code + ")" : ""));
 }
-function tokenGoogleFirebase() {
-  return cargarFirebase().then(function () {
-    var app;
-    try {
-      app = firebase.app("copiaDrive");
-    } catch (e) {
-      app = firebase.initializeApp(nube.config, "copiaDrive");
-    }
-    var auth2 = app.auth();
-    var proveedor = new firebase.auth.GoogleAuthProvider();
-    proveedor.addScope("https://www.googleapis.com/auth/drive.file");
-    proveedor.setCustomParameters({
-      prompt: "select_account"
-    });
+var googleAuthListo = null,
+  googleAuthPromesa = null,
+  googleTokenRedirect = null;
+function authGoogleDrive() {
+  var app;
+  try {
+    app = firebase.app("copiaDrive");
+  } catch (e) {
+    app = firebase.initializeApp(nube.config, "copiaDrive");
+  }
+  return app.auth();
+}
+function proveedorGoogleDrive() {
+  var proveedor = new firebase.auth.GoogleAuthProvider();
+  proveedor.addScope("https://www.googleapis.com/auth/drive.file");
+  proveedor.setCustomParameters({
+    prompt: "select_account"
+  });
+  return proveedor;
+}
+function prepararGoogleDrive() {
+  if (!nube.config) return Promise.resolve(null);
+  if (googleAuthListo) return Promise.resolve(googleAuthListo);
+  if (googleAuthPromesa) return googleAuthPromesa;
+  googleAuthPromesa = cargarFirebase().then(function () {
+    var auth2 = authGoogleDrive();
     var persistencia = auth2.setPersistence ? auth2.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function () {}) : Promise.resolve();
     return persistencia.then(function () {
-      return auth2.signInWithPopup(proveedor);
-    }).then(function (res) {
-      var token = res && res.credential && res.credential.accessToken;
-      return auth2.signOut().catch(function () {}).then(function () {
-        if (!token) throw new Error("Google entró, pero no dio permiso para Drive. Toca iniciar sesión otra vez y acepta el permiso de Drive.");
-        return guardarTokenGoogle(token, 3600);
-      });
+      googleAuthListo = auth2;
+      return auth2;
+    });
+  }).catch(function () {
+    googleAuthPromesa = null;
+    return null;
+  });
+  return googleAuthPromesa;
+}
+function terminarLoginGoogle(auth2, res) {
+  var token = res && res.credential ? res.credential.accessToken : "";
+  return auth2.signOut().catch(function () {}).then(function () {
+    if (!token) throw new Error("Google entró, pero no dio permiso para Drive. Toca iniciar sesión otra vez y acepta el permiso de Drive.");
+    return guardarTokenGoogle(token, 3600);
+  });
+}
+function tokenGoogleFirebase() {
+  if (googleAuthListo) {
+    var auth2 = googleAuthListo;
+    return auth2.signInWithPopup(proveedorGoogleDrive()).then(function (res) {
+      return terminarLoginGoogle(auth2, res);
     }).catch(function (e) {
       return auth2.signOut().catch(function () {}).then(function () {
         throw errorGoogleDrive(e);
       });
     });
+  }
+  return prepararGoogleDrive().then(function (auth2) {
+    if (!auth2) throw new Error("No se pudo cargar el acceso de Google. Revisa tu internet y toca iniciar sesión otra vez.");
+    return auth2.signInWithPopup(proveedorGoogleDrive()).then(function (res) {
+      return terminarLoginGoogle(auth2, res);
+    }).catch(function (e) {
+      return auth2.signOut().catch(function () {}).then(function () {
+        throw errorGoogleDrive(e);
+      });
+    });
+  });
+}
+var CLAVE_GOOGLE_REDIRECT = "gestion-taller-google-redirect";
+function entrarGoogleEnEstaPestana() {
+  if (!nube.config) {
+    toast("Para iniciar sesión con Google Drive abre tu enlace publicado y entra a tu taller: ahí se abre el login de Google sin pegar ningún código.");
+    return;
+  }
+  copia.servicio = "google";
+  copia.automatica = "si";
+  copia.pendiente = true;
+  guardarAjustesCopia();
+  try {
+    localStorage.setItem(CLAVE_GOOGLE_REDIRECT, JSON.stringify({
+      fecha: Date.now()
+    }));
+  } catch (e) {}
+  toast("Abriendo Google en esta pestaña… al volver, tu copia se sube sola.");
+  cargarFirebase().then(function () {
+    var auth2 = authGoogleDrive();
+    var persistencia = auth2.setPersistence ? auth2.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function () {}) : Promise.resolve();
+    return persistencia.then(function () {
+      return auth2.signInWithRedirect(proveedorGoogleDrive());
+    });
+  }).catch(function (e) {
+    try {
+      localStorage.removeItem(CLAVE_GOOGLE_REDIRECT);
+    } catch (e2) {}
+    toast("No se pudo abrir Google: " + errorGoogleDrive(e).message);
+  });
+}
+function aplicarTokenGoogleRedirect() {
+  if (!googleTokenRedirect) return;
+  if (Date.now() > googleTokenRedirect.exp) {
+    googleTokenRedirect = null;
+    return;
+  }
+  if (!nube.user) return;
+  guardarTokenGoogle(googleTokenRedirect.token, Math.max(60, Math.round((googleTokenRedirect.exp - Date.now()) / 1000)));
+  googleTokenRedirect = null;
+}
+function revisarRedirectGoogle() {
+  var marca = null;
+  try {
+    marca = JSON.parse(localStorage.getItem(CLAVE_GOOGLE_REDIRECT) || "null");
+  } catch (e) {}
+  if (!marca || !nube.config) return;
+  if (Date.now() - (marca.fecha || 0) > 30 * 60 * 1000) {
+    try {
+      localStorage.removeItem(CLAVE_GOOGLE_REDIRECT);
+    } catch (e) {}
+    return;
+  }
+  cargarFirebase().then(function () {
+    var auth2 = authGoogleDrive();
+    return auth2.getRedirectResult().then(function (res) {
+      try {
+        localStorage.removeItem(CLAVE_GOOGLE_REDIRECT);
+      } catch (e) {}
+      var token = res && res.credential ? res.credential.accessToken : "";
+      return auth2.signOut().catch(function () {}).then(function () {
+        googleAuthListo = null;
+        googleAuthPromesa = null;
+        prepararGoogleDrive();
+        if (!token) return;
+        googleTokenRedirect = {
+          token: token,
+          exp: Date.now() + 55 * 60 * 1000
+        };
+        aplicarTokenGoogleRedirect();
+        if (nube.user && nube.tallerListo) {
+          toast("Sesión de Google lista. Subiendo tu copia de seguridad…");
+          ejecutarCopia(true);
+        } else toast("Sesión de Google lista. Entra a tu taller y tu copia se sube sola.");
+      });
+    });
+  }).catch(function (e) {
+    try {
+      localStorage.removeItem(CLAVE_GOOGLE_REDIRECT);
+    } catch (e2) {}
+    googleAuthListo = null;
+    googleAuthPromesa = null;
+    prepararGoogleDrive();
+    toast("No se pudo completar el inicio de sesión con Google: " + errorGoogleDrive(e).message);
   });
 }
 function tokenGoogleGIS(manual) {
@@ -6430,6 +6676,99 @@ function confirmar(msg, cb, cbCancelar) {
     cb();
   });
 }
+function mostrarAvisoCliente(eq) {
+  if (!eq) return;
+  var c = cliente(eq.clienteId);
+  var contactos = contactosWA(c);
+  var yaAvisado = eq.ultimoAviso && eq.ultimoAviso.estado === eq.estado;
+  var avisoAbierto = !yaAvisado && eq.avisoAbierto && eq.avisoAbierto.estado === eq.estado;
+  var titulo = eq.estado === "Listo para entregar" ? "Avisar que ya puede retirar su equipo" : eq.estado === "Esperando presupuesto" ? "Enviar el presupuesto al cliente" : "Avisar al cliente del estado";
+  abrirModal(modalHead(titulo, eq.id + " · " + eq.equipo + " " + eq.marca + " " + eq.modelo + " · " + c.nombre) + '<div class="aviso-estado">' + estadoChip(eq.estado) + (yaAvisado ? '<span class="chip ok">Ya se le avisó este estado' + (eq.ultimoAviso.fecha ? " el " + fmtDate(eq.ultimoAviso.fecha) : "") + "</span>" : avisoAbierto ? '<span class="chip warn">WhatsApp abierto: falta confirmar el envío</span>' : '<span class="chip warn">Todavía no se le avisó este estado</span>') + "</div>" + '<div class="notice aviso-mensaje">' + esc(waMensaje(eq)) + "</div>" + (contactos.length ? '<div class="aviso-acciones">' + waBotones(c, waMensaje(eq), "btn teal", etiquetaBotonAviso(eq.estado), {
+    equipoId: eq.id,
+    estado: eq.estado
+  }) + "</div>" + '<p class="meta" style="margin-top:12px">Se abre el WhatsApp de ' + esc(c.nombre) + " (" + esc(telefonosTexto(c)) + ') con este mensaje ya escrito. Envíalo allí y, al volver, toca «Ya lo envié» para que deje de salir como aviso pendiente.</p>' + (avisoAbierto ? '<div class="aviso-acciones"><button class="btn primary" ' + 'data-act="confirmar-aviso-enviado" data-id="' + esc(eq.id) + '">Ya lo envié</button></div>' : "") : '<div class="notice warn" style="margin-top:14px"><b>Este cliente no tiene WhatsApp cargado</b>' + 'Agrega su número en Clientes y el aviso saldrá directo a ese número.</div>') + '<div class="modal-foot"><button class="btn" data-act="recepcion-opciones" data-id="' + esc(eq.id) + '">Ticket, etiqueta e impresora</button>' + '<button class="btn" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Ver ficha del equipo</button>' + '<button class="btn" data-act="cerrar">Ahora no</button></div>');
+}
+function despuesDeCambiarEstado(eq, estadoAnterior) {
+  if (eq && estadoAnterior !== eq.estado && debeAvisarCliente(eq.estado)) {
+    mostrarAvisoCliente(eq);
+    return true;
+  }
+  return false;
+}
+function registrarAvisoWhatsApp(id, estado, tel, el) {
+  var eq = equipo(id);
+  if (!eq) return;
+  var yaConfirmado = eq.ultimoAviso && eq.ultimoAviso.estado === estado;
+  var yaMismo = eq.avisoAbierto && eq.avisoAbierto.estado === estado && eq.avisoAbierto.fecha === iso(new Date()) && telIgual(eq.avisoAbierto.telefono, tel);
+  if (ESTADOS.indexOf(estado) >= 0 && eq.estado !== estado) {
+    eq.estado = estado;
+    eq.checklist = Object.assign(eq.checklist || {}, checklistSegunEstado(eq));
+    eq.historial.push({
+      fecha: iso(new Date()),
+      texto: "Estado: " + estado
+    });
+  }
+  if (!yaConfirmado) {
+    eq.avisoAbierto = {
+      estado: estado,
+      fecha: iso(new Date()),
+      telefono: tel || ""
+    };
+    if (!yaMismo) eq.historial.push({
+      fecha: iso(new Date()),
+      texto: "WhatsApp abierto para avisar al cliente: " + estado + (estado === "Listo para entregar" ? " (ya puede pasar a retirar)" : "")
+    });
+  }
+  syncNube();
+  if (el) {
+    __tunnel.setInnerHTML(el, icon("mensaje", 17) + "WhatsApp abierto ✓", "innerHTML");
+    var contenedor = el.closest(".modal,.row-card");
+    var chipPendiente = contenedor ? contenedor.querySelector(".chip.warn") : null;
+    if (chipPendiente && /avis/i.test(chipPendiente.textContent) && !yaConfirmado) chipPendiente.textContent = "WhatsApp abierto: falta confirmar el envío";
+    if (contenedor && !yaConfirmado && !contenedor.querySelector('[data-act="confirmar-aviso-enviado"]')) {
+      var botonConfirmar = document.createElement("button");
+      botonConfirmar.className = contenedor.classList.contains("modal") ? "btn primary" : "btn small primary";
+      __tunnel.setAttr(botonConfirmar, "data-act", "confirmar-aviso-enviado");
+      __tunnel.setAttr(botonConfirmar, "data-id", eq.id);
+      botonConfirmar.textContent = "Ya lo envié";
+      if (contenedor.classList.contains("modal")) {
+        var acciones = document.createElement("div");
+        acciones.className = "aviso-acciones";
+        acciones.appendChild(botonConfirmar);
+        var pie = contenedor.querySelector(".modal-foot");
+        if (pie) contenedor.insertBefore(acciones, pie);else contenedor.appendChild(acciones);
+      } else contenedor.appendChild(botonConfirmar);
+    }
+  }
+  toast(yaConfirmado ? "Se abrió el WhatsApp del cliente con el mensaje listo." : "Se abrió el WhatsApp del cliente. Envíalo allí y al volver toca «Ya lo envié».");
+}
+function confirmarAvisoEnviado(id, el) {
+  var eq = equipo(id);
+  if (!eq) return;
+  var estado = eq.avisoAbierto && eq.avisoAbierto.estado ? eq.avisoAbierto.estado : eq.estado;
+  eq.ultimoAviso = {
+    estado: estado,
+    fecha: iso(new Date()),
+    telefono: eq.avisoAbierto ? eq.avisoAbierto.telefono : ""
+  };
+  delete eq.avisoAbierto;
+  eq.historial.push({
+    fecha: iso(new Date()),
+    texto: "Cliente avisado por WhatsApp: " + estado + (estado === "Listo para entregar" ? " (ya puede pasar a retirar)" : "")
+  });
+  syncNube();
+  if (el) {
+    var contenedor = el.closest(".modal,.row-card");
+    var chip = contenedor ? contenedor.querySelector(".chip.warn") : null;
+    if (chip && /avis|whatsapp/i.test(chip.textContent)) {
+      chip.className = "chip ok";
+      chip.textContent = "Cliente avisado " + fmtDate(iso(new Date()));
+    }
+    var acciones = el.closest(".aviso-acciones");
+    if (acciones) acciones.remove();else el.remove();
+  }
+  toast("Aviso confirmado: el cliente ya fue avisado de «" + estado + "».");
+}
 function verEquipo(id) {
   var eq = equipo(id);
   if (!eq) return;
@@ -6440,11 +6779,14 @@ function verEquipo(id) {
   });
   abrirModal(modalHead(eq.equipo + " " + eq.marca + " " + eq.modelo, eq.id + " · " + eq.tipo + " · Ingreso " + fmtDate(eq.fecha)) + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' + estadoChip(eq.estado) + (eq.presupuesto ? '<span class="chip">Presupuesto ' + money(eq.presupuesto) + "</span>" : "") + "</div>" + '<dl class="kv"><dt>Cliente</dt><dd>' + esc(c.nombre) + " · " + esc(telefonosTexto(c)) + "</dd>" + "<dt>Ubicación cliente</dt><dd>" + esc(c.direccion) + (c.ciudad ? ", " + esc(c.ciudad) : "") + "</dd>" + "<dt>Serie</dt><dd>" + esc(eq.serie || "—") + "</dd><dt>Ubicación taller</dt><dd>" + esc(eq.ubicacion) + "</dd>" + "<dt>Falla reportada</dt><dd>" + esc(eq.falla) + "</dd>" + "<dt>Diagnóstico</dt><dd>" + esc(eq.diagnostico || "Pendiente") + "</dd></dl>" + '<h2 class="sec">Fotos de recepción</h2>' + (eq.fotos && eq.fotos.length ? '<div class="photos">' + eq.fotos.map(function (f) {
     return '<img src="' + f + '" alt="Foto de recepción del equipo">';
-  }).join("") + "</div>" : '<p class="meta">Todavía no hay fotos de cómo se recibió.</p>') + '<div style="margin-top:12px"><label class="btn small" for="foto-equipo" style="cursor:pointer">Tomar / agregar foto</label>' + '<input id="foto-equipo" type="file" accept="image/*" capture="environment" hidden data-equipo="' + esc(eq.id) + '"></div>' + checklistHTML(eq) + ((eq.tipo === "Diagnóstico" || eq.estado === "Esperando presupuesto") && ["Listo para entregar", "Entregado", "No se pudo", "Devuelto", "Scrap / para piezas"].indexOf(eq.estado) < 0 ? '<div class="modal-foot">' + (eq.tipo === "Diagnóstico" && ["Recibido", "En diagnóstico"].indexOf(eq.estado) >= 0 ? '<button class="btn" data-act="diagnostico-listo" data-id="' + esc(eq.id) + '">Diagnóstico listo</button>' : "") + '<button class="btn primary" data-act="pasar-reparacion" data-id="' + esc(eq.id) + '">Cliente aprobó: pasar a reparación</button></div>' + '<p class="meta">Si el cliente dijo que sí lo arregles, pásalo a reparación: queda marcado en el check list y en el historial.</p>' : "") + '<h2 class="sec">Cambiar estado y avisar</h2><div style="display:flex;gap:9px;flex-wrap:wrap">' + '<select class="filter" id="eq-estado" aria-label="Nuevo estado">' + optsEstados().map(function (o) {
+  }).join("") + "</div>" : '<p class="meta">Todavía no hay fotos de cómo se recibió.</p>') + '<div style="margin-top:12px"><label class="btn small" for="foto-equipo" style="cursor:pointer">Tomar / agregar foto</label>' + '<input id="foto-equipo" type="file" accept="image/*" capture="environment" hidden data-equipo="' + esc(eq.id) + '"></div>' + checklistHTML(eq) + ((eq.tipo === "Diagnóstico" || eq.estado === "Esperando presupuesto") && ["Listo para entregar", "Entregado", "No se pudo", "Devuelto", "Scrap / para piezas"].indexOf(eq.estado) < 0 ? '<div class="modal-foot">' + (eq.tipo === "Diagnóstico" && ["Recibido", "En diagnóstico"].indexOf(eq.estado) >= 0 ? '<button class="btn" data-act="diagnostico-listo" data-id="' + esc(eq.id) + '">Diagnóstico listo</button>' : "") + '<button class="btn primary" data-act="pasar-reparacion" data-id="' + esc(eq.id) + '">Cliente aprobó: pasar a reparación</button></div>' + '<p class="meta">Si el cliente dijo que sí lo arregles, pásalo a reparación: queda marcado en el check list y en el historial.</p>' : "") + '<h2 class="sec">Cambiar estado y avisar al cliente</h2>' + '<p class="meta" style="margin:-4px 0 12px">Elige el estado y el mensaje se arma solo. ' + 'Al guardar un estado importante se abre la ventana de aviso; también puedes enviarlo directo con el botón de WhatsApp y el estado queda guardado.</p>' + '<div style="display:flex;gap:9px;flex-wrap:wrap">' + '<select class="filter" id="eq-estado" data-id="' + esc(eq.id) + '" aria-label="Nuevo estado">' + optsEstados().map(function (o) {
     return '<option value="' + esc(o.value) + '" ' + (eq.estado === o.value ? "selected" : "") + ">" + esc(o.label) + "</option>";
-  }).join("") + "</select>" + '<button class="btn primary" data-act="guardar-estado" data-id="' + esc(eq.id) + '">Guardar estado</button>' + waBotones(c, waMensaje(eq), "btn teal", "WhatsApp al cliente") + "</div>" + '<p class="meta" style="margin-top:10px">Mensaje preparado: “' + esc(waMensaje(eq)) + '”</p>' + '<h2 class="sec">Historial de esta orden</h2><ul class="timeline">' + (eq.historial || []).slice().reverse().map(function (h) {
+  }).join("") + "</select>" + '<button class="btn primary" data-act="guardar-estado" data-id="' + esc(eq.id) + '">Guardar estado</button>' + '<span id="eq-aviso-botones" style="display:contents">' + waBotones(c, waMensaje(eq), "btn teal", etiquetaBotonAviso(eq.estado), {
+    equipoId: eq.id,
+    estado: eq.estado
+  }) + "</span></div>" + (contactosWA(c).length ? '<div class="notice aviso-mensaje" id="eq-aviso-mensaje" style="margin-top:12px">' + esc(waMensaje(eq)) + "</div>" : '<div class="notice warn" style="margin-top:12px"><b>Este cliente no tiene WhatsApp cargado</b>' + 'Agrega su número en Clientes para enviarle el aviso directo.</div>') + (ultimoAvisoTexto(eq) ? '<p class="meta" style="margin-top:10px">' + esc(ultimoAvisoTexto(eq)) + "</p>" : "") + (avisoAbiertoTexto(eq) ? '<p class="meta" style="margin-top:10px">' + esc(avisoAbiertoTexto(eq)) + '</p><div class="modal-foot" style="margin-top:10px">' + '<button class="btn primary" data-act="confirmar-aviso-enviado" data-id="' + esc(eq.id) + '">Ya lo envié</button></div>' : "") + '<h2 class="sec">Historial de esta orden</h2><ul class="timeline">' + (eq.historial || []).slice().reverse().map(function (h) {
     return "<li><time>" + fmtDate(h.fecha) + "</time>" + esc(h.texto) + "</li>";
-  }).join("") + "</ul>" + (mismaSerie.length ? '<h2 class="sec">Este equipo ya estuvo en el taller (misma serie)</h2><div class="list">' + mismaSerie.map(miniEquipoHTML).join("") + "</div>" : "") + (delCliente.length ? '<h2 class="sec">Otras reparaciones de este cliente</h2><div class="list">' + delCliente.map(miniEquipoHTML).join("") + "</div>" : "") + '<div class="modal-foot"><button class="btn" data-act="etiqueta-recepcion" data-id="' + esc(eq.id) + '">Etiqueta ' + esc(etiquetaTamanoTexto()) + "</button>" + '<button class="btn" data-act="ticket" data-id="' + esc(eq.id) + '">Ticket de entrada</button>' + '<button class="btn" data-act="nueva-factura" data-equipo="' + esc(eq.id) + '">Facturar</button>' + '<button class="btn" data-act="editar-equipo" data-id="' + esc(eq.id) + '">Editar</button>' + '<button class="btn danger" data-act="borrar-equipo" data-id="' + esc(eq.id) + '">Eliminar</button></div>');
+  }).join("") + "</ul>" + (mismaSerie.length ? '<h2 class="sec">Este equipo ya estuvo en el taller (misma serie)</h2><div class="list">' + mismaSerie.map(miniEquipoHTML).join("") + "</div>" : "") + (delCliente.length ? '<h2 class="sec">Otras reparaciones de este cliente</h2><div class="list">' + delCliente.map(miniEquipoHTML).join("") + "</div>" : "") + '<div class="modal-foot"><button class="btn" data-act="recepcion-opciones" data-id="' + esc(eq.id) + '">Ticket y etiqueta ' + esc(etiquetaTamanoTexto()) + "</button>" + '<button class="btn" data-act="nueva-factura" data-equipo="' + esc(eq.id) + '">Facturar</button>' + '<button class="btn" data-act="editar-equipo" data-id="' + esc(eq.id) + '">Editar</button>' + '<button class="btn danger" data-act="borrar-equipo" data-id="' + esc(eq.id) + '">Eliminar</button></div>');
 }
 function ticketHTML(eq) {
   var c = cliente(eq.clienteId);
@@ -6453,7 +6795,7 @@ function ticketHTML(eq) {
 function verTicket(id) {
   var eq = equipo(id);
   if (!eq) return;
-  abrirModal(modalHead("Ticket de entrada", "Pégalo al equipo: al escanear el código ves su estado, el cliente y su ubicación.") + ticketHTML(eq) + '<div class="modal-foot"><button class="btn primary" data-act="descargar-ticket" data-id="' + esc(eq.id) + '">Descargar para imprimir</button><button class="btn" data-act="cerrar">Cerrar</button></div>');
+  abrirModal(modalHead("Ticket de recepción", "Imprímelo o descárgalo como imagen. Al escanear el código ves su estado, el cliente y su ubicación.") + ticketHTML(eq) + '<div class="recepcion-acciones">' + '<button class="btn primary" data-act="imprimir-ticket" data-id="' + esc(eq.id) + '">Imprimir ticket</button>' + '<button class="btn" data-act="descargar-imagen-ticket" data-id="' + esc(eq.id) + '">Descargar imagen</button>' + '<button class="btn" data-act="recepcion-opciones" data-id="' + esc(eq.id) + '">Etiqueta e impresora</button>' + '<button class="btn" data-act="cerrar">Cerrar</button></div>');
 }
 function etiquetaRecepcionHTML(eq, cfg, clienteNombre) {
   var c = cliente(eq.clienteId);
@@ -6478,11 +6820,36 @@ function etiquetaMuestraHTML(cfg) {
   })[0];
   return etiquetaRecepcionHTML(eq, cfg, c ? c.nombre : "Cliente de ejemplo");
 }
-function verEtiquetaRecepcion(id) {
+function facturaDeEquipo(eqId) {
+  return db.facturas.filter(function (f) {
+    return f.equipoId === eqId;
+  })[0] || null;
+}
+function botonesFacturaPDF(f, clase) {
+  var c = cliente(f.clienteId),
+    cs = contactosWA(c);
+  clase = clase || "btn teal";
+  if (!cs.length) return '<button class="' + clase + '" data-act="factura-pdf-whatsapp" data-id="' + esc(f.id) + '">Enviar factura PDF por WhatsApp</button>';
+  return cs.map(function (x, i) {
+    var lab = cs.length === 1 ? "Enviar factura PDF por WhatsApp" : "Enviar PDF por WhatsApp " + (i + 1) + (i === 1 && x.nombre ? " · " + x.nombre : "");
+    return '<button class="' + clase + '" data-act="factura-pdf-whatsapp" data-id="' + esc(f.id) + '" data-tel="' + esc(x.tel) + '" title="WhatsApp ' + esc(x.tel) + '">' + icon("mensaje", 17) + esc(lab) + "</button>";
+  }).join("");
+}
+function mostrarRecepcionGuardada(id, recienGuardado) {
   var eq = equipo(id);
   if (!eq) return;
-  var conf = etiquetaConfig();
-  abrirModal(modalHead("Etiqueta de recepción " + etiquetaTamanoTexto(conf), "Para pegarle al equipo e identificarlo. Tamaño " + etiquetaTamanoTexto(conf) + ". Puedes cambiar el tamaño y los datos en Ajustes → Edición de etiqueta." + (textoImpresora("etiqueta") ? " " + textoImpresora("etiqueta") : "")) + etiquetaRecepcionHTML(eq) + '<div class="modal-foot"><button class="btn primary" data-act="descargar-etiqueta-recepcion" data-id="' + esc(eq.id) + '">Descargar etiqueta ' + esc(etiquetaTamanoTexto(conf)) + '</button><button class="btn" data-act="ticket" data-id="' + esc(eq.id) + '">Ticket de entrada</button><button class="btn" data-act="cerrar">Cerrar</button></div>');
+  var conf = etiquetaConfig(),
+    c = cliente(eq.clienteId),
+    f = facturaDeEquipo(eq.id);
+  abrirModal(modalHead(recienGuardado ? "Equipo guardado" : "Ticket y etiqueta de recepción", eq.id + " · " + [eq.equipo, eq.marca, eq.modelo].filter(function (x) {
+    return String(x || "").trim();
+  }).join(" ") + " · " + c.nombre + ". Imprime o descarga la imagen del ticket, elige la impresora de la etiqueta y envía la factura en PDF por WhatsApp.") + '<section class="recepcion-bloque"><h3>Ticket de recepción</h3>' + '<p class="meta">Para entregar o guardar como comprobante de ingreso.</p>' + ticketHTML(eq) + '<div class="recepcion-acciones">' + '<button class="btn primary" data-act="imprimir-ticket" data-id="' + esc(eq.id) + '">Imprimir ticket</button>' + '<button class="btn" data-act="descargar-imagen-ticket" data-id="' + esc(eq.id) + '">Descargar imagen</button>' + "</div></section>" + '<section class="recepcion-bloque"><h3>Etiqueta de recepción ' + esc(etiquetaTamanoTexto(conf)) + '</h3>' + '<p class="meta">Para pegarle al equipo e identificarlo. Elige aquí en qué impresora la quieres imprimir.</p>' + etiquetaRecepcionHTML(eq) + selectorImpresoraHTML("etiqueta") + '<div class="recepcion-acciones">' + '<button class="btn primary" data-act="imprimir-etiqueta-recepcion" data-id="' + esc(eq.id) + '">Imprimir etiqueta</button>' + '<button class="btn" data-act="descargar-imagen-etiqueta" data-id="' + esc(eq.id) + '">Descargar imagen</button>' + "</div></section>" + '<section class="recepcion-bloque"><h3>Factura en PDF por WhatsApp</h3>' + (f ? '<p class="meta">Factura ' + esc(f.id) + " · " + esc(f.concepto) + " · Total " + money(f.total) + ". Se genera el PDF y se comparte por WhatsApp.</p>" + '<div class="recepcion-acciones">' + botonesFacturaPDF(f) + '<button class="btn" data-act="descargar-factura-pdf" data-id="' + esc(f.id) + '">Descargar PDF</button></div>' : '<p class="meta">Este equipo todavía no tiene factura. Créala y al guardarla podrás enviarla en PDF por WhatsApp.</p>' + '<div class="recepcion-acciones"><button class="btn teal" data-act="nueva-factura" data-equipo="' + esc(eq.id) + '">Crear factura para enviar en PDF</button></div>') + "</section>" + '<div class="modal-foot">' + waBotones(c, waMensaje(eq), "btn teal", "Avisar recepción por WhatsApp", {
+    equipoId: eq.id,
+    estado: eq.estado
+  }) + '<button class="btn" data-act="ver-equipo" data-id="' + esc(eq.id) + '">Ver ficha del equipo</button>' + '<button class="btn" data-act="cerrar">Cerrar</button></div>');
+}
+function verEtiquetaRecepcion(id) {
+  mostrarRecepcionGuardada(id, false);
 }
 function logoLocalHTML() {
   var a = db.ajustes || {};
@@ -6503,7 +6870,7 @@ function verFactura(id) {
   })[0];
   if (!f) return;
   var c = cliente(f.clienteId);
-  abrirModal(modalHead("Factura " + f.id, "Diseño POS80 (80 mm). ¿Deseas imprimirla o enviarla mediante WhatsApp? Puedes hacer ambas." + (textoImpresora("factura") ? " " + textoImpresora("factura") : "")) + facturaHTML(f) + '<div class="modal-foot"><button class="btn primary" data-act="descargar-factura" data-id="' + esc(f.id) + '">Descargar POS80 para imprimir</button>' + waBotones(c, facturaTexto(f), "btn teal", "Enviar por WhatsApp") + '<button class="btn" data-act="editar-factura" data-id="' + esc(f.id) + '">Editar factura</button>' + '<button class="btn danger" data-act="borrar-factura" data-id="' + esc(f.id) + '">Eliminar</button>' + '<button class="btn" data-act="cerrar">Cerrar</button></div>');
+  abrirModal(modalHead("Factura " + f.id, "Diseño POS80 (80 mm). Imprímela, descárgala en PDF o envíala en PDF por WhatsApp.") + facturaHTML(f) + selectorImpresoraHTML("factura") + '<div class="recepcion-acciones">' + botonesFacturaPDF(f) + '<button class="btn primary" data-act="imprimir-factura" data-id="' + esc(f.id) + '">Imprimir factura</button>' + '<button class="btn" data-act="descargar-factura-pdf" data-id="' + esc(f.id) + '">Descargar PDF</button>' + waBotones(c, facturaTexto(f), "btn", "WhatsApp (solo texto)") + '</div><div class="modal-foot">' + '<button class="btn" data-act="editar-factura" data-id="' + esc(f.id) + '">Editar factura</button>' + '<button class="btn danger" data-act="borrar-factura" data-id="' + esc(f.id) + '">Eliminar</button>' + '<button class="btn" data-act="cerrar">Cerrar</button></div>');
 }
 function docImprimible(titulo, cuerpo, pos80) {
   var esEtiqueta = pos80 && typeof pos80 === "object" && pos80.etiqueta;
@@ -6512,6 +6879,600 @@ function docImprimible(titulo, cuerpo, pos80) {
   var ptCliente = conf ? Math.max(7, Math.min(14, conf.alto * 0.3)) : 9;
   var mmCodigo = conf ? Math.max(6, Math.min(16, conf.alto * 0.32)) : 9.5;
   return "<!doctype html><html lang='es'><head><meta charset='utf-8'><title>" + esc(titulo) + "</title><style>" + (esEtiqueta ? "@page{size:" + conf.ancho + "mm " + conf.alto + "mm;margin:0}html,body{width:" + conf.ancho + "mm;height:" + conf.alto + "mm;margin:0;padding:0;overflow:hidden}" : pos80 ? "@page{size:80mm auto;margin:4mm}body{width:72mm;margin:0 auto}" : "body{margin:32px}") + ".etiqueta-recepcion{width:" + (conf ? conf.ancho : 40) + "mm;height:" + (conf ? conf.alto : 30) + "mm;box-sizing:border-box;padding:2mm 2.5mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-align:center;background:#fff;color:#111}" + ".etiqueta-recepcion .er-equipo{font-weight:bold;font-size:" + ptEquipo.toFixed(1) + "pt;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" + ".etiqueta-recepcion .er-cliente{font-size:" + ptCliente.toFixed(1) + "pt;font-weight:bold;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.6mm}" + ".etiqueta-recepcion .er-fecha{font-size:" + Math.max(6, ptCliente - 1).toFixed(1) + "pt;font-weight:bold;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.5mm}" + ".etiqueta-recepcion .er-barcode{margin-top:1.5mm}.etiqueta-recepcion .er-barcode svg{display:block;width:100%;height:" + mmCodigo.toFixed(1) + "mm}" + ".etiqueta-recepcion .er-code{font-family:monospace;font-weight:bold;font-size:" + ptCliente.toFixed(1) + "pt;letter-spacing:.14em;margin-top:.8mm}" + "body{font-family:Arial,sans-serif;color:#16222d}table{width:100%;border-collapse:collapse}" + ".invoice.pos80{width:72mm;margin:0 auto;padding:6px 2px;font-size:12.5px;line-height:1.45;border:0}" + ".invoice.pos80 h3{font-size:19px;text-align:center;margin:0}.invoice.pos80 .centro{text-align:center}" + ".invoice.pos80 .logo-local{width:54px;height:54px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 7px}" + ".invoice.pos80 .logo-icono{width:46px;height:46px;border-radius:10px;background:#16222d;color:#fff;display:grid;place-items:center;margin:0 auto 7px}" + ".invoice.pos80 .sep{border-top:1px dashed #999;margin:11px 0}" + "th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}.invoice{border:1px solid #ccc;border-radius:10px;padding:22px}" + ".muted{color:#666}.kv{display:grid;grid-template-columns:150px 1fr;gap:6px}.kv dt{color:#666;font-weight:bold}.kv dd{margin:0}" + ".barcode{text-align:center;margin-top:16px}.code{letter-spacing:.18em}.total-line{display:flex;justify-content:space-between;" + "font-size:18px;font-weight:bold;border-top:2px solid #16222d;padding-top:10px;margin-top:10px}</style></head><body>" + cuerpo + "</body></html>";
+}
+function downloadBlob(name, blob) {
+  var a = document.createElement("a");
+  __tunnel.setUrlProp(a, "href", URL.createObjectURL(blob));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 600);
+}
+function textoAyudaImpresora(imp) {
+  return imp ? "Quedará marcada como predeterminada. Al imprimir, elige «" + imp.nombre + "» en la ventana del sistema para que salga por esa impresora." : "Al imprimir se abre la ventana del sistema y ahí eliges la impresora. " + "Si agregas tus impresoras aquí, podrás dejar marcada la que toca.";
+}
+function opcionesImpresoraEmergente(seleccionada) {
+  return '<option value=""' + (!seleccionada ? " selected" : "") + '>Elegir en la ventana de impresión</option>' + impresorasConfig().map(function (p) {
+    return '<option value="' + esc(p.id) + '"' + (seleccionada && seleccionada.id === p.id ? " selected" : "") + ">" + esc(p.nombre) + (p.detalle ? " — " + esc(p.detalle) : "") + "</option>";
+  }).join("");
+}
+function selectorImpresoraHTML(uso) {
+  var lista = impresorasConfig(),
+    sel = impresoraPredeterminada(uso);
+  var etiqueta = uso === "etiqueta" ? "Impresora para la etiqueta" : "Impresora para la factura";
+  return '<div class="impresora-box" data-impresora-uso="' + uso + '">' + '<div class="field-wrap"><label for="imp-emergente-' + uso + '">' + etiqueta + '</label><select id="imp-emergente-' + uso + '" class="imp-select-emergente" data-uso="' + uso + '">' + opcionesImpresoraEmergente(sel) + "</select></div>" + '<p class="meta impresora-ayuda">' + esc(textoAyudaImpresora(sel)) + "</p>" + '<details class="agregar-impresora"' + (!lista.length ? " open" : "") + ">" + "<summary>" + (lista.length ? "Agregar otra impresora" : "Agregar mi impresora para elegirla aquí") + "</summary>" + '<div class="agregar-impresora-fila">' + '<input type="text" class="nueva-impresora-nombre" placeholder="' + (uso === "etiqueta" ? "Ej. Impresora de etiquetas 40×30" : "Ej. Térmica POS80 del mostrador") + '" aria-label="Nombre de la impresora">' + '<button class="btn" type="button" data-act="agregar-impresora-emergente" ' + 'data-uso="' + uso + '">Agregar y seleccionar</button></div>' + '<p class="meta">Escribe el nombre tal como sale en tu equipo. ' + "Quedará guardada en Ajustes → Impresoras.</p></details></div>";
+}
+function impresoraElegidaEnVentana(uso) {
+  var sel = document.getElementById("imp-emergente-" + uso);
+  if (sel) {
+    if (!sel.value) return null;
+    return impresorasConfig().filter(function (p) {
+      return p.id === sel.value;
+    })[0] || null;
+  }
+  return impresoraPredeterminada(uso);
+}
+function imprimirDocumento(titulo, cuerpo, pos80, uso) {
+  var imp = impresoraElegidaEnVentana(uso);
+  var tituloFinal = titulo + (imp ? " · " + imp.nombre : "");
+  var doc = docImprimible(tituloFinal, cuerpo, pos80);
+  var anterior = document.getElementById("marco-impresion");
+  if (anterior) anterior.remove();
+  var marco = document.createElement("iframe");
+  marco.id = "marco-impresion";
+  marco.title = tituloFinal;
+  __tunnel.setStyle(marco, "cssText", "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden");
+  marco.onload = function () {
+    setTimeout(function () {
+      try {
+        marco.contentWindow.focus();
+        marco.contentWindow.print();
+        toast(imp ? "Elige «" + imp.nombre + "» en la ventana de impresión." : "Elige la impresora en la ventana de impresión.");
+      } catch (e) {
+        download(tituloFinal.replace(/[^\wáéíóúñ -]/gi, "") + ".html", doc, "text/html;charset=utf-8");
+        toast("No se pudo abrir la impresión aquí: se descargó el archivo para imprimirlo.");
+      }
+    }, 250);
+  };
+  document.body.appendChild(marco);
+  marco.srcdoc = doc;
+}
+function envolverTextoCanvas(ctx, texto, anchoMax) {
+  var palabras = String(texto == null ? "" : texto).split(/\s+/).filter(Boolean);
+  if (!palabras.length) return ["—"];
+  var lineas = [],
+    actual = "";
+  palabras.forEach(function (palabra) {
+    while (ctx.measureText(palabra).width > anchoMax && palabra.length > 1) {
+      var corte = palabra.length - 1;
+      while (corte > 1 && ctx.measureText(palabra.slice(0, corte)).width > anchoMax) corte--;
+      if (actual) {
+        lineas.push(actual);
+        actual = "";
+      }
+      lineas.push(palabra.slice(0, corte));
+      palabra = palabra.slice(corte);
+    }
+    var prueba = actual ? actual + " " + palabra : palabra;
+    if (ctx.measureText(prueba).width <= anchoMax) actual = prueba;else {
+      if (actual) lineas.push(actual);
+      actual = palabra;
+    }
+  });
+  if (actual) lineas.push(actual);
+  return lineas.length ? lineas : ["—"];
+}
+function dibujarCodigoBarrasCanvas(ctx, code, x, y, ancho, alto) {
+  var txt = "*" + String(code).toUpperCase().replace(/[^0-9A-Z\- .]/g, "-") + "*";
+  var unidades = 0,
+    i,
+    j,
+    pat;
+  for (i = 0; i < txt.length; i++) {
+    pat = C39[txt[i]] || C39["-"];
+    for (j = 0; j < 9; j++) unidades += pat[j] === "1" ? 3 : 1.4;
+    unidades += 1.4;
+  }
+  var escala = ancho / unidades,
+    actual = x;
+  ctx.fillStyle = "#111";
+  for (i = 0; i < txt.length; i++) {
+    pat = C39[txt[i]] || C39["-"];
+    for (j = 0; j < 9; j++) {
+      var w = (pat[j] === "1" ? 3 : 1.4) * escala;
+      if (j % 2 === 0) ctx.fillRect(actual, y, Math.max(1, w), alto);
+      actual += w;
+    }
+    actual += 1.4 * escala;
+  }
+}
+function recortarTextoCanvas(ctx, texto, anchoMax) {
+  texto = String(texto || "");
+  if (ctx.measureText(texto).width <= anchoMax) return texto;
+  while (texto.length > 1 && ctx.measureText(texto + "…").width > anchoMax) texto = texto.slice(0, -1);
+  return texto + "…";
+}
+function ajustarFuenteCanvas(ctx, texto, anchoMax, peso, tamanoMax, tamanoMin) {
+  var tamano = tamanoMax;
+  while (tamano > tamanoMin) {
+    ctx.font = peso + " " + tamano + "px Archivo, Arial, sans-serif";
+    if (ctx.measureText(texto).width <= anchoMax) break;
+    tamano -= 2;
+  }
+  ctx.font = peso + " " + tamano + "px Archivo, Arial, sans-serif";
+  return tamano;
+}
+function lineaPunteadaCanvas(ctx, x1, x2, y) {
+  ctx.save();
+  ctx.strokeStyle = "#999";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 7]);
+  ctx.beginPath();
+  ctx.moveTo(x1, y);
+  ctx.lineTo(x2, y);
+  ctx.stroke();
+  ctx.restore();
+}
+function crearCanvasTicket(eq) {
+  var c = cliente(eq.clienteId),
+    W = 640,
+    pad = 36;
+  var filas = [["Cliente", c.nombre], ["Contacto", telefonosTexto(c) || "—"], ["Dirección", c.direccion + (c.ciudad ? ", " + c.ciudad : "")], ["Equipo", [eq.equipo, eq.marca, eq.modelo].filter(function (x) {
+    return String(x || "").trim();
+  }).join(" ")], ["Serie", eq.serie || "—"], ["Falla", eq.falla || "—"], ["Ubicación", eq.ubicacion || "—"], ["Estado", eq.estado || "—"]];
+  var medida = document.createElement("canvas").getContext("2d");
+  medida.font = "500 24px Archivo, Arial, sans-serif";
+  var filasMedidas = filas.map(function (f) {
+    return {
+      label: f[0],
+      lineas: envolverTextoCanvas(medida, f[1], 394)
+    };
+  });
+  var altoFilas = filasMedidas.reduce(function (s, f) {
+    return s + Math.max(30, f.lineas.length * 30) + 12;
+  }, 0);
+  var H = 174 + altoFilas + 198;
+  var canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#111";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  var y = 52;
+  ctx.font = "700 30px Archivo, Arial, sans-serif";
+  ctx.fillText(recortarTextoCanvas(ctx, nombreLocal(), W - pad * 2), W / 2, y);
+  y += 46;
+  ctx.font = "800 36px Archivo, Arial, sans-serif";
+  ctx.fillText("Ticket de recepción", W / 2, y);
+  y += 36;
+  ctx.font = "500 23px Archivo, Arial, sans-serif";
+  ctx.fillStyle = "#555";
+  ctx.fillText("Número de ingreso: " + eq.id + " · " + fmtDate(eq.fecha), W / 2, y);
+  y += 22;
+  lineaPunteadaCanvas(ctx, pad, W - pad, y);
+  y += 24;
+  ctx.textAlign = "left";
+  filasMedidas.forEach(function (f) {
+    ctx.font = "700 23px Archivo, Arial, sans-serif";
+    ctx.fillStyle = "#555";
+    ctx.fillText(f.label, pad, y + 24);
+    ctx.font = "500 24px Archivo, Arial, sans-serif";
+    ctx.fillStyle = "#111";
+    f.lineas.forEach(function (linea, i) {
+      ctx.fillText(linea, 210, y + 24 + i * 30);
+    });
+    y += Math.max(30, f.lineas.length * 30) + 12;
+  });
+  lineaPunteadaCanvas(ctx, pad, W - pad, y + 4);
+  y += 26;
+  dibujarCodigoBarrasCanvas(ctx, eq.id, pad, y, W - pad * 2, 105);
+  y += 105 + 34;
+  ctx.textAlign = "center";
+  ctx.font = "700 26px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "#111";
+  ctx.fillText(eq.id, W / 2, y);
+  return canvas;
+}
+function crearCanvasEtiqueta(eq) {
+  var conf = etiquetaConfig(),
+    c = cliente(eq.clienteId);
+  var W = Math.round(conf.ancho * 16),
+    H = Math.round(conf.alto * 16);
+  var pad = Math.max(18, Math.round(W * 0.045));
+  var canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#111";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  var nombreEquipo = [eq.equipo, eq.marca, eq.modelo].filter(function (x) {
+    return String(x || "").trim();
+  }).join(" ") || "Equipo";
+  var codigoAlto = conf.mostrarCodigo === "si" ? Math.round(H * 0.32) : 0;
+  var codigoTexto = Math.max(22, Math.round(H * 0.105));
+  var codigoY = H - pad - codigoTexto - codigoAlto - (conf.mostrarCodigo === "si" ? 10 : 0);
+  var y = pad;
+  if (conf.mostrarEquipo === "si") {
+    var tEq = ajustarFuenteCanvas(ctx, nombreEquipo, W - pad * 2, "800", Math.round(H * 0.19), 20);
+    y += tEq;
+    ctx.fillText(recortarTextoCanvas(ctx, nombreEquipo, W - pad * 2), W / 2, y);
+    y += Math.round(H * 0.045);
+  }
+  if (conf.mostrarCliente === "si") {
+    var tCl = ajustarFuenteCanvas(ctx, c.nombre, W - pad * 2, "600", Math.round(H * 0.125), 17);
+    y += tCl;
+    ctx.fillStyle = "#444";
+    ctx.fillText(recortarTextoCanvas(ctx, c.nombre, W - pad * 2), W / 2, y);
+    y += Math.round(H * 0.035);
+    ctx.fillStyle = "#111";
+  }
+  if (conf.mostrarFecha === "si") {
+    var fecha = "Ingreso: " + fmtDate(eq.fecha);
+    var tFe = ajustarFuenteCanvas(ctx, fecha, W - pad * 2, "600", Math.round(H * 0.105), 15);
+    y += tFe;
+    ctx.fillStyle = "#555";
+    ctx.fillText(fecha, W / 2, y);
+    ctx.fillStyle = "#111";
+  }
+  if (conf.mostrarCodigo === "si") dibujarCodigoBarrasCanvas(ctx, eq.id, pad, Math.max(y + 8, codigoY), W - pad * 2, codigoAlto);
+  ctx.font = "700 " + codigoTexto + "px 'IBM Plex Mono', monospace";
+  ctx.fillText(eq.id, W / 2, H - pad + Math.round(codigoTexto * 0.22));
+  return canvas;
+}
+function descargarImagenCanvas(canvas, nombre) {
+  if (canvas.toBlob) {
+    canvas.toBlob(function (blob) {
+      if (blob) downloadBlob(nombre, blob);else toast("No se pudo crear la imagen en este navegador.");
+    }, "image/png");
+  } else {
+    var a = document.createElement("a");
+    __tunnel.setUrlProp(a, "href", canvas.toDataURL("image/png"));
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+}
+function crearCanvasFactura(f) {
+  return new Promise(function (resolve) {
+    var c = cliente(f.clienteId),
+      a = db.ajustes || {},
+      W = 640,
+      pad = 36,
+      ancho = W - pad * 2;
+    var medida = document.createElement("canvas").getContext("2d");
+    function lineas(texto, fuente, anchoLinea) {
+      medida.font = fuente;
+      return envolverTextoCanvas(medida, texto, anchoLinea || ancho);
+    }
+    var nombreLineas = lineas(nombreLocal(), "800 32px Archivo, Arial, sans-serif");
+    var subLineas = [];
+    [a.encabezado, a.direccion, a.telefono ? "Tel. " + a.telefono : "", a.rnc ? "RNC/Cédula: " + a.rnc : ""].forEach(function (t) {
+      if (t) subLineas = subLineas.concat(lineas(t, "500 22px Archivo, Arial, sans-serif"));
+    });
+    var clienteLineas = lineas("Cliente: " + c.nombre, "700 24px Archivo, Arial, sans-serif");
+    if (telefonosTexto(c)) clienteLineas = clienteLineas.concat(lineas(telefonosTexto(c), "500 22px Archivo, Arial, sans-serif"));
+    if (c.direccion) clienteLineas = clienteLineas.concat(lineas(c.direccion + (c.ciudad ? ", " + c.ciudad : ""), "500 22px Archivo, Arial, sans-serif"));
+    var conceptoLineas = lineas(f.concepto + (f.equipoId ? " (orden " + f.equipoId + ")" : ""), "700 25px Archivo, Arial, sans-serif");
+    var items = (f.items || []).map(function (i) {
+      return {
+        desc: lineas(i.desc, "500 24px Archivo, Arial, sans-serif", 330),
+        cant: i.cant,
+        precio: i.precio,
+        importe: i.cant * i.precio
+      };
+    });
+    var altoItems = items.reduce(function (s, i) {
+      return s + Math.max(30, i.desc.length * 30) + 38;
+    }, 0) + (f.manoObra ? 42 : 0);
+    var garantia = garantiaTexto(f) ? lineas(garantiaTexto(f), "700 23px Archivo, Arial, sans-serif") : [];
+    var pie = a.mensajePie ? lineas(a.mensajePie, "500 22px Archivo, Arial, sans-serif") : [];
+    var logoAlto = a.mostrarIcono === "no" ? 0 : 106;
+    var H = pad + logoAlto + nombreLineas.length * 38 + subLineas.length * 28 + 24 + 66 + 24 + clienteLineas.length * 30 + 24 + conceptoLineas.length * 32 + 18 + 34 + altoItems + 18 + 48 + (garantia.length ? garantia.length * 30 + 18 : 0) + (pie.length ? pie.length * 28 + 14 : 0) + 24 + 84 + 36 + pad;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111";
+    ctx.textBaseline = "alphabetic";
+    var y = pad;
+    function dibujarLogo(imagen) {
+      if (a.mostrarIcono !== "no") {
+        if (imagen) ctx.drawImage(imagen, W / 2 - 45, y, 90, 90);else {
+          ctx.fillStyle = "#16222d";
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(W / 2 - 45, y, 90, 90, 16);else ctx.rect(W / 2 - 45, y, 90, 90);
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.textAlign = "center";
+          ctx.font = "800 44px Archivo, Arial, sans-serif";
+          ctx.fillText(String(nombreLocal() || "T").charAt(0).toUpperCase(), W / 2, y + 60);
+          ctx.fillStyle = "#111";
+        }
+        y += 106;
+      }
+      ctx.textAlign = "center";
+      ctx.font = "800 32px Archivo, Arial, sans-serif";
+      nombreLineas.forEach(function (l) {
+        y += 34;
+        ctx.fillText(l, W / 2, y);
+      });
+      y += 8;
+      ctx.font = "500 22px Archivo, Arial, sans-serif";
+      ctx.fillStyle = "#555";
+      subLineas.forEach(function (l) {
+        y += 28;
+        ctx.fillText(l, W / 2, y);
+      });
+      ctx.fillStyle = "#111";
+      y += 22;
+      lineaPunteadaCanvas(ctx, pad, W - pad, y);
+      y += 34;
+      ctx.textAlign = "left";
+      ctx.font = "800 27px Archivo, Arial, sans-serif";
+      ctx.fillText("Factura " + f.id, pad, y);
+      y += 30;
+      ctx.font = "500 22px Archivo, Arial, sans-serif";
+      ctx.fillStyle = "#555";
+      ctx.fillText(fmtDate(f.fecha) + " · " + f.estado + " · " + f.metodo, pad, y);
+      ctx.fillStyle = "#111";
+      y += 22;
+      lineaPunteadaCanvas(ctx, pad, W - pad, y);
+      y += 34;
+      clienteLineas.forEach(function (l, i) {
+        ctx.font = i === 0 ? "700 24px Archivo, Arial, sans-serif" : "500 22px Archivo, Arial, sans-serif";
+        ctx.fillText(l, pad, y);
+        y += 30;
+      });
+      y += 2;
+      lineaPunteadaCanvas(ctx, pad, W - pad, y);
+      y += 36;
+      ctx.font = "700 25px Archivo, Arial, sans-serif";
+      conceptoLineas.forEach(function (l) {
+        ctx.fillText(l, pad, y);
+        y += 32;
+      });
+      y += 8;
+      ctx.font = "700 20px Archivo, Arial, sans-serif";
+      ctx.fillStyle = "#555";
+      ctx.fillText("Descripción", pad, y);
+      ctx.textAlign = "center";
+      ctx.fillText("Cant.", 430, y);
+      ctx.textAlign = "right";
+      ctx.fillText("Importe", W - pad, y);
+      ctx.fillStyle = "#111";
+      y += 14;
+      ctx.strokeStyle = "#ddd";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(W - pad, y);
+      ctx.stroke();
+      y += 32;
+      items.forEach(function (i) {
+        ctx.textAlign = "left";
+        ctx.font = "500 24px Archivo, Arial, sans-serif";
+        i.desc.forEach(function (l, idx) {
+          ctx.fillText(l, pad, y + idx * 30);
+        });
+        ctx.textAlign = "center";
+        ctx.fillText(String(i.cant), 430, y);
+        ctx.textAlign = "right";
+        ctx.fillText(money(i.importe), W - pad, y);
+        y += Math.max(30, i.desc.length * 30);
+        ctx.textAlign = "left";
+        ctx.font = "500 20px Archivo, Arial, sans-serif";
+        ctx.fillStyle = "#666";
+        ctx.fillText(money(i.precio) + " c/u", pad, y + 2);
+        ctx.fillStyle = "#111";
+        y += 38;
+      });
+      if (f.manoObra) {
+        ctx.textAlign = "left";
+        ctx.font = "500 24px Archivo, Arial, sans-serif";
+        ctx.fillText("Mano de obra", pad, y);
+        ctx.textAlign = "center";
+        ctx.fillText("1", 430, y);
+        ctx.textAlign = "right";
+        ctx.fillText(money(f.manoObra), W - pad, y);
+        y += 42;
+      }
+      y += 8;
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(W - pad, y);
+      ctx.stroke();
+      y += 44;
+      ctx.font = "800 31px Archivo, Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Total", pad, y);
+      ctx.textAlign = "right";
+      ctx.fillText(money(f.total), W - pad, y);
+      y += 20;
+      if (garantia.length) {
+        y += 16;
+        lineaPunteadaCanvas(ctx, pad, W - pad, y);
+        y += 34;
+        ctx.textAlign = "center";
+        ctx.font = "700 23px Archivo, Arial, sans-serif";
+        garantia.forEach(function (l) {
+          ctx.fillText(l, W / 2, y);
+          y += 30;
+        });
+        y -= 12;
+      }
+      if (pie.length) {
+        y += 24;
+        ctx.textAlign = "center";
+        ctx.font = "500 22px Archivo, Arial, sans-serif";
+        pie.forEach(function (l) {
+          ctx.fillText(l, W / 2, y);
+          y += 28;
+        });
+        y -= 10;
+      }
+      y += 24;
+      dibujarCodigoBarrasCanvas(ctx, f.id, pad, y, ancho, 84);
+      y += 84 + 34;
+      ctx.textAlign = "center";
+      ctx.font = "700 22px 'IBM Plex Mono', monospace";
+      ctx.fillText(f.id, W / 2, y);
+      resolve(canvas);
+    }
+    if (a.mostrarIcono !== "no" && a.iconoImagen) {
+      var imagen = __tunnel.Image();
+      imagen.onload = function () {
+        dibujarLogo(imagen);
+      };
+      imagen.onerror = function () {
+        dibujarLogo(null);
+      };
+      __tunnel.setUrlProp(imagen, "src", a.iconoImagen);
+    } else dibujarLogo(null);
+  });
+}
+function pdfDesdeCanvas(canvas) {
+  var datos = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+  var binario = atob(datos),
+    jpeg = new Uint8Array(binario.length);
+  for (var i = 0; i < binario.length; i++) jpeg[i] = binario.charCodeAt(i);
+  var anchoPt = 226.77,
+    altoPt = anchoPt * canvas.height / canvas.width;
+  var contenido = "q " + anchoPt.toFixed(2) + " 0 0 " + altoPt.toFixed(2) + " 0 0 cm /Im0 Do Q";
+  var objetos = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>", "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + anchoPt.toFixed(2) + " " + altoPt.toFixed(2) + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>", null, "<< /Length " + contenido.length + " >>\nstream\n" + contenido + "\nendstream"];
+  var codificador = new TextEncoder(),
+    partes = [],
+    desplazamientos = [],
+    posicion = 0;
+  function agregar(bytes) {
+    partes.push(bytes);
+    posicion += bytes.length;
+  }
+  function agregarTexto(t) {
+    agregar(codificador.encode(t));
+  }
+  agregarTexto("%PDF-1.4\n");
+  objetos.forEach(function (objeto, indice) {
+    desplazamientos[indice] = posicion;
+    agregarTexto(indice + 1 + " 0 obj\n");
+    if (indice === 3) {
+      agregarTexto("<< /Type /XObject /Subtype /Image /Width " + canvas.width + " /Height " + canvas.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode " + "/Length " + jpeg.length + " >>\nstream\n");
+      agregar(jpeg);
+      agregarTexto("\nendstream");
+    } else agregarTexto(objeto);
+    agregarTexto("\nendobj\n");
+  });
+  var inicioXref = posicion;
+  agregarTexto("xref\n0 6\n0000000000 65535 f \n");
+  desplazamientos.forEach(function (d) {
+    agregarTexto(String(d).padStart(10, "0") + " 00000 n \n");
+  });
+  agregarTexto("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + inicioXref + "\n%%EOF");
+  return new Blob(partes, {
+    type: "application/pdf"
+  });
+}
+function descargarFacturaPDF(id) {
+  var f = db.facturas.filter(function (x) {
+    return x.id === id;
+  })[0];
+  if (!f) return;
+  crearCanvasFactura(f).then(function (canvas) {
+    downloadBlob("factura-" + f.id + ".pdf", pdfDesdeCanvas(canvas));
+    toast("Factura " + f.id + " descargada en PDF.");
+  }).catch(function () {
+    toast("No se pudo crear el PDF de la factura.");
+  });
+}
+function puedeCompartirPDF() {
+  try {
+    return !!(navigator.share && navigator.canShare && window.File && navigator.canShare({
+      files: [new File([""], "factura.pdf", {
+        type: "application/pdf"
+      })]
+    }));
+  } catch (e) {
+    return false;
+  }
+}
+function enviarFacturaPDFWhatsApp(id, tel, el) {
+  var f = db.facturas.filter(function (x) {
+    return x.id === id;
+  })[0];
+  if (!f) return;
+  var c = cliente(f.clienteId),
+    cs = contactosWA(c);
+  tel = tel || cs[0] && cs[0].tel || "";
+  if (!tel) {
+    toast("Este cliente no tiene WhatsApp cargado. " + "Agrega su número en Clientes para enviarle la factura.");
+    return;
+  }
+  var compartir = puedeCompartirPDF(),
+    ventana = null;
+  if (!compartir) {
+    try {
+      ventana = window.open("", "_blank");
+    } catch (e) {}
+  }
+  var textoOriginal = el ? el.innerHTML : "";
+  if (el) {
+    el.disabled = true;
+    el.textContent = "Preparando PDF…";
+  }
+  function terminar() {
+    if (el) {
+      el.disabled = false;
+      __tunnel.setInnerHTML(el, textoOriginal, "innerHTML");
+    }
+  }
+  function respaldo(blob) {
+    downloadBlob("factura-" + f.id + ".pdf", blob);
+    var enlace = waLink(tel, facturaTexto(f) + "\nTe adjunto la factura en PDF.");
+    if (ventana && !ventana.closed) {
+      __tunnel.setUrlProp(ventana.location, "href", enlace);
+      toast("Se descargó el PDF y se abrió el WhatsApp del cliente: " + "adjunta el archivo factura-" + f.id + ".pdf y envíalo.");
+    } else toast("Se descargó el PDF. Abre el WhatsApp del cliente y " + "adjunta el archivo factura-" + f.id + ".pdf.");
+  }
+  crearCanvasFactura(f).then(function (canvas) {
+    var blob = pdfDesdeCanvas(canvas);
+    var archivo = null;
+    try {
+      archivo = new File([blob], "factura-" + f.id + ".pdf", {
+        type: "application/pdf"
+      });
+    } catch (e) {}
+    if (compartir && archivo && navigator.canShare({
+      files: [archivo]
+    })) {
+      return navigator.share({
+        files: [archivo],
+        title: "Factura " + f.id,
+        text: facturaTexto(f)
+      }).then(function () {
+        toast("Factura " + f.id + " en PDF lista para enviar por WhatsApp.");
+      }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        respaldo(blob);
+      });
+    }
+    respaldo(blob);
+  }).catch(function () {
+    if (ventana && !ventana.closed) ventana.close();
+    toast("No se pudo crear el PDF de la factura.");
+  }).then(terminar, terminar);
 }
 function optsClientes() {
   return db.clientes.map(function (c) {
@@ -6800,16 +7761,22 @@ function formEquipo(eq, clienteId) {
       if (!ex) db.categoriasEquipo.push(nueva);
     }
     if (eq) {
-      var tipoViejo = eq.tipo;
+      var tipoViejo = eq.tipo,
+        estadoViejo = eq.estado;
       Object.assign(eq, v);
       eq.checklist = Object.assign(checklistSegunEstado(eq), eq.checklist || {});
       if (tipoViejo !== v.tipo) eq.historial.push({
         fecha: iso(new Date()),
         texto: "Tipo de ingreso: " + v.tipo
       });
+      if (estadoViejo !== eq.estado) eq.historial.push({
+        fecha: iso(new Date()),
+        texto: "Estado: " + eq.estado
+      });
       syncNube();
       render();
-      verEquipo(eq.id);
+      if (despuesDeCambiarEstado(eq, estadoViejo)) return;
+      mostrarRecepcionGuardada(eq.id, true);
       toast("Equipo actualizado.");
     } else {
       var previos = equiposPorSerie(v.serie);
@@ -6825,8 +7792,8 @@ function formEquipo(eq, clienteId) {
       db.equipos.unshift(nuevo);
       syncNube();
       render();
-      verEtiquetaRecepcion(nuevo.id);
-      toast(previos.length ? "Equipo " + nuevo.id + " registrado. Ojo: ya estuvo en el taller (" + previos[0].id + ": " + previos[0].falla + ")." : "Equipo " + nuevo.id + " registrado. Pégale su etiqueta " + etiquetaTamanoTexto() + " y agrega las fotos en la ficha.");
+      mostrarRecepcionGuardada(nuevo.id, true);
+      toast(previos.length ? "Equipo " + nuevo.id + " registrado. Ojo: ya estuvo en el taller (" + previos[0].id + ": " + previos[0].falla + ")." : "Equipo " + nuevo.id + " registrado. Imprime o descarga el ticket y la etiqueta " + etiquetaTamanoTexto() + ".");
     }
   }, "Guardar", {
     confirmarGuardar: true
@@ -6945,7 +7912,7 @@ function formFactura(equipoId, fac) {
   }
   var eq = equipoId ? equipo(equipoId) : fac && fac.equipoId ? equipo(fac.equipoId) : null;
   var item0 = fac && fac.items && fac.items[0] ? fac.items[0] : {};
-  abrirForm(fac ? "Editar factura " + fac.id : "Nueva factura", "Escribe el número del cliente y elige en la ventana desplegable que aparece. Al crearla te pregunto si la imprimes en POS80 o la envías por WhatsApp.", [{
+  abrirForm(fac ? "Editar factura " + fac.id : "Nueva factura", "Escribe el número del cliente y elige en la ventana desplegable que aparece. Al crearla podrás imprimirla en POS80 o enviarla en PDF por WhatsApp.", [{
     name: "clienteId",
     label: "Cliente",
     type: "select",
@@ -7312,17 +8279,29 @@ function vAjustes() {
     metodo: "Efectivo"
   });
   if (muestra.garantiaDias == null) muestra.garantiaDias = garantiaDefecto();
+  var eqMuestraAviso = Object.assign({}, db.equipos[0] || {
+    id: "OT-0001",
+    clienteId: db.clientes[0] ? db.clientes[0].id : "",
+    equipo: "Laptop",
+    marca: "HP",
+    modelo: "Pavilion 15",
+    presupuesto: 95,
+    diagnostico: ""
+  });
+  eqMuestraAviso.estado = "Listo para entregar";
   var cuenta = nube.user ? "Usuario: " + nube.user.usuario + (esAdmin() ? " (propietario)" : " (colaborador)") : "Modo de prueba, sin sesión. Al entrar con tu usuario y contraseña, estos ajustes quedan en tu propio taller.";
   var usuarios = db.usuariosLimitados || [];
   var guardados = usuariosGuardados();
   function siNo(id, valor) {
     return '<select id="' + id + '">' + '<option value="si" ' + (valor === "si" ? "selected" : "") + '>Sí</option>' + '<option value="no" ' + (valor !== "si" ? "selected" : "") + '>No</option></select>';
   }
-  return head("Ajustes", "Todo en un solo lugar: edición de factura, edición de etiqueta, impresoras, copia de seguridad, inicio de sesión y usuarios. Cada colega tiene estos ajustes en su propio taller.") + '<div class="notice" style="margin-bottom:16px"><b>Mi perfil</b>' + esc(cuenta) + '<br>Rol en este equipo: administrador del local.' + '<div style="margin-top:12px">' + temaHTML() + '</div></div>' + '<div class="ajustes-nav" role="group" aria-label="Apartados de Ajustes">' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-factura">Edición de factura</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-etiqueta">Edición de etiqueta</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-impresoras">Impresoras</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-copia">Copia de seguridad</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-usuarios">Inicio de sesión y usuarios</button>' + "</div>" + '<h2 class="sec" id="ajustes-factura">Edición de factura</h2>' + '<div class="cols2">' + '<section class="card"><h2 class="sec" style="margin-top:0">Mi local: nombre, icono y datos</h2>' + '<form id="ajustes-form"><div class="fields">' + '<div class="field-wrap full"><label for="aj-nombre">Nombre del local</label>' + '<input id="aj-nombre" required value="' + esc(a.nombreLocal) + '"></div>' + '<div class="field-wrap"><label for="aj-icono">Icono</label><select id="aj-icono">' + [["equipos", "Herramientas"], ["boardview", "Chip / placa"], ["inventario", "Caja / piezas"], ["facturas", "Factura"], ["clientes", "Clientes"], ["ajustes", "Engranaje"]].map(function (o) {
+  return head("Ajustes", "Todo en un solo lugar: edición de factura, avisos al cliente por WhatsApp, edición de etiqueta, impresoras, copia de seguridad, inicio de sesión y usuarios. Cada colega tiene estos ajustes en su propio taller.") + '<div class="notice" style="margin-bottom:16px"><b>Mi perfil</b>' + esc(cuenta) + '<br>Rol en este equipo: administrador del local.' + '<div style="margin-top:12px">' + temaHTML() + '</div></div>' + '<div class="ajustes-nav" role="group" aria-label="Apartados de Ajustes">' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-factura">Edición de factura</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-avisos">Avisos al cliente</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-etiqueta">Edición de etiqueta</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-impresoras">Impresoras</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-copia">Copia de seguridad</button>' + '<button class="btn" type="button" data-act="ajuste-ir" data-target="ajustes-usuarios">Inicio de sesión y usuarios</button>' + "</div>" + '<h2 class="sec" id="ajustes-factura">Edición de factura</h2>' + '<div class="cols2">' + '<section class="card"><h2 class="sec" style="margin-top:0">Mi local: nombre, icono y datos</h2>' + '<form id="ajustes-form"><div class="fields">' + '<div class="field-wrap full"><label for="aj-nombre">Nombre del local</label>' + '<input id="aj-nombre" required value="' + esc(a.nombreLocal) + '"></div>' + '<div class="field-wrap"><label for="aj-icono">Icono</label><select id="aj-icono">' + [["equipos", "Herramientas"], ["boardview", "Chip / placa"], ["inventario", "Caja / piezas"], ["facturas", "Factura"], ["clientes", "Clientes"], ["ajustes", "Engranaje"]].map(function (o) {
     return '<option value="' + o[0] + '" ' + (a.icono === o[0] ? "selected" : "") + ">" + o[1] + "</option>";
-  }).join("") + "</select></div>" + '<div class="field-wrap"><label for="aj-mostrar">Mostrar icono en la factura</label>' + '<select id="aj-mostrar"><option value="si" ' + (a.mostrarIcono !== "no" ? "selected" : "") + '>Sí</option>' + '<option value="no" ' + (a.mostrarIcono === "no" ? "selected" : "") + '>No</option></select></div>' + '<div class="field-wrap"><label for="aj-telefono">Teléfono del local</label>' + '<input id="aj-telefono" value="' + esc(a.telefono) + '" placeholder="8095550000"></div>' + '<div class="field-wrap"><label for="aj-rnc">RNC / cédula (opcional)</label>' + '<input id="aj-rnc" value="' + esc(a.rnc) + '"></div>' + '<div class="field-wrap full"><label for="aj-direccion">Dirección</label>' + '<input id="aj-direccion" value="' + esc(a.direccion) + '" placeholder="Calle, sector, ciudad"></div>' + '<div class="field-wrap full"><label for="aj-encabezado">Texto bajo el nombre en la factura</label>' + '<input id="aj-encabezado" value="' + esc(a.encabezado) + '" placeholder="Reparación y venta de equipos"></div>' + '<div class="field-wrap"><label for="aj-garantia">Garantía por defecto (días, 0 = sin garantía)</label>' + '<input id="aj-garantia" type="number" min="0" step="1" value="' + esc(a.garantiaDias != null ? a.garantiaDias : 90) + '"></div>' + '<div class="field-wrap full"><label for="aj-pie">Mensaje al pie de la factura POS80</label>' + '<textarea id="aj-pie" rows="2" placeholder="¡Gracias por su confianza!">' + esc(a.mensajePie) + "</textarea></div>" + "</div>" + '<div class="modal-foot"><button class="btn primary" type="submit">Guardar ajustes del local</button></div></form>' + '<div style="margin-top:16px"><b style="font-size:14px">O sube tu propio icono / logo</b>' + '<p class="meta">Si subes una imagen, esa se usa en el menú y en la factura POS80 en vez del icono elegido.</p>' + '<label class="btn small" for="file-icono" style="cursor:pointer">Subir imagen del icono</label>' + '<input id="file-icono" type="file" accept="image/*" hidden>' + (a.iconoImagen ? ' <button class="btn small danger" data-act="quitar-icono">Quitar imagen</button>' : "") + "</div></section>" + '<section class="card"><h2 class="sec" style="margin-top:0">Diseño de factura POS80</h2>' + '<p class="meta" style="line-height:1.6">Así saldrá impresa en papel térmico de 80 mm. Lo que cambies a la izquierda se refleja aquí al guardar.</p>' + '<div class="ajuste-preview">' + facturaHTML(muestra) + "</div></section></div>" + '<h2 class="sec" id="ajustes-etiqueta">Edición de etiqueta</h2>' + '<div class="cols2">' + '<section class="card"><h2 class="sec" style="margin-top:0">Tamaño del ticket para pegar al equipo</h2>' + '<p class="meta" style="line-height:1.6">Elige el tamaño de la etiqueta de entrada en la lista desplegable. ' + 'Con <b>Ticket personalizado</b> pones tú el ancho y el alto en milímetros y qué datos lleva.</p>' + '<form id="etiqueta-form"><div class="fields">' + '<div class="field-wrap full"><label for="et-tipo">Tipo de etiqueta</label>' + '<select id="et-tipo">' + ETIQUETAS_TIPOS.map(function (t) {
+  }).join("") + "</select></div>" + '<div class="field-wrap"><label for="aj-mostrar">Mostrar icono en la factura</label>' + '<select id="aj-mostrar"><option value="si" ' + (a.mostrarIcono !== "no" ? "selected" : "") + '>Sí</option>' + '<option value="no" ' + (a.mostrarIcono === "no" ? "selected" : "") + '>No</option></select></div>' + '<div class="field-wrap"><label for="aj-telefono">Teléfono del local</label>' + '<input id="aj-telefono" value="' + esc(a.telefono) + '" placeholder="8095550000"></div>' + '<div class="field-wrap"><label for="aj-rnc">RNC / cédula (opcional)</label>' + '<input id="aj-rnc" value="' + esc(a.rnc) + '"></div>' + '<div class="field-wrap full"><label for="aj-direccion">Dirección</label>' + '<input id="aj-direccion" value="' + esc(a.direccion) + '" placeholder="Calle, sector, ciudad"></div>' + '<div class="field-wrap full"><label for="aj-encabezado">Texto bajo el nombre en la factura</label>' + '<input id="aj-encabezado" value="' + esc(a.encabezado) + '" placeholder="Reparación y venta de equipos"></div>' + '<div class="field-wrap"><label for="aj-garantia">Garantía por defecto (días, 0 = sin garantía)</label>' + '<input id="aj-garantia" type="number" min="0" step="1" value="' + esc(a.garantiaDias != null ? a.garantiaDias : 90) + '"></div>' + '<div class="field-wrap full"><label for="aj-pie">Mensaje al pie de la factura POS80</label>' + '<textarea id="aj-pie" rows="2" placeholder="¡Gracias por su confianza!">' + esc(a.mensajePie) + "</textarea></div>" + "</div>" + '<div class="modal-foot"><button class="btn primary" type="submit">Guardar ajustes del local</button></div></form>' + '<div style="margin-top:16px"><b style="font-size:14px">O sube tu propio icono / logo</b>' + '<p class="meta">Si subes una imagen, esa se usa en el menú y en la factura POS80 en vez del icono elegido.</p>' + '<label class="btn small" for="file-icono" style="cursor:pointer">Subir imagen del icono</label>' + '<input id="file-icono" type="file" accept="image/*" hidden>' + (a.iconoImagen ? ' <button class="btn small danger" data-act="quitar-icono">Quitar imagen</button>' : "") + "</div></section>" + '<section class="card"><h2 class="sec" style="margin-top:0">Diseño de factura POS80</h2>' + '<p class="meta" style="line-height:1.6">Así saldrá impresa en papel térmico de 80 mm. Lo que cambies a la izquierda se refleja aquí al guardar.</p>' + '<div class="ajuste-preview">' + facturaHTML(muestra) + "</div></section></div>" + '<h2 class="sec" id="ajustes-avisos">Avisos al cliente por WhatsApp</h2>' + '<div class="cols2">' + '<section class="card"><h2 class="sec" style="margin-top:0">Mensaje directo según el estado</h2>' + '<p class="meta" style="line-height:1.65">Cuando un equipo cambia de estado, la app prepara el mensaje para el cliente y abre su WhatsApp con el texto ya escrito. ' + 'Si queda <b>listo</b>, el mensaje le dice que <b>ya lo puede pasar a retirar</b>, con el total, la dirección de Mi local y el horario que pongas aquí. ' + 'WhatsApp pide confirmar el envío con su propio botón; al volver tocas «Ya lo envié» y el aviso deja de salir pendiente.</p>' + '<form id="avisos-form"><div class="fields">' + '<div class="field-wrap full"><label for="av-modo">Cuándo abrir la ventana de aviso</label>' + '<select id="av-modo">' + [["importantes", "En estados importantes: presupuesto, listo para retirar y no se pudo"], ["solo-listo", "Solo cuando está listo para retirar"], ["todos", "En todos los cambios de estado"], ["no", "No abrirla sola (aviso con el botón de cada equipo)"]].map(function (o) {
+    return '<option value="' + o[0] + '" ' + (modoAvisoCliente() === o[0] ? "selected" : "") + ">" + o[1] + "</option>";
+  }).join("") + "</select></div>" + '<div class="field-wrap"><label for="av-codigo-pais">Código de país para WhatsApp</label>' + '<input id="av-codigo-pais" inputmode="numeric" maxlength="5" value="' + esc(a.codigoPaisWhatsApp || "") + '" placeholder="Ej. 591, 52, 54, 1"></div>' + '<div class="field-wrap"><label for="av-horario">Horario de retiro</label>' + '<input id="av-horario" value="' + esc(a.horarioRetiro || "") + '" placeholder="Ej. lunes a sábado, 9:00 a 18:00"></div>' + '<div class="field-wrap full"><label for="av-mensaje-retiro">Texto extra al avisar que está listo (opcional)</label>' + '<textarea id="av-mensaje-retiro" rows="2" placeholder="Ej. Trae tu ticket de entrada.">' + esc(a.mensajeRetiro || "") + "</textarea></div>" + "</div>" + '<p class="meta" style="line-height:1.6">El código de país solo se usa si el número del cliente quedó cargado sin código. ' + 'Si ya lo guardas completo, déjalo vacío.</p>' + '<div class="modal-foot"><button class="btn primary" type="submit">Guardar avisos al cliente</button></div></form></section>' + '<section class="card"><h2 class="sec" style="margin-top:0">Así le llega cuando está listo</h2>' + '<p class="meta" style="line-height:1.6">Vista previa con un equipo de tu taller. La dirección sale de Mi local, arriba.</p>' + '<div class="notice aviso-mensaje">' + esc(waMensaje(eqMuestraAviso)) + "</div>" + '<p class="meta" style="line-height:1.6;margin-top:12px">En Inicio verás los <b>avisos pendientes</b> y en cada equipo quedará registrado si ya se le avisó ese estado.</p>' + "</section></div>" + '<h2 class="sec" id="ajustes-etiqueta">Edición de etiqueta</h2>' + '<div class="cols2">' + '<section class="card"><h2 class="sec" style="margin-top:0">Tamaño del ticket para pegar al equipo</h2>' + '<p class="meta" style="line-height:1.6">Elige el tamaño de la etiqueta de entrada en la lista desplegable. ' + 'Con <b>Ticket personalizado</b> pones tú el ancho y el alto en milímetros y qué datos lleva.</p>' + '<form id="etiqueta-form"><div class="fields">' + '<div class="field-wrap full"><label for="et-tipo">Tipo de etiqueta</label>' + '<select id="et-tipo">' + ETIQUETAS_TIPOS.map(function (t) {
     return '<option value="' + t.tipo + '" ' + (et.tipo === t.tipo ? "selected" : "") + ">" + esc(t.label) + "</option>";
-  }).join("") + "</select></div>" + '<div class="field-wrap"><label for="et-ancho">Ancho personalizado (mm)</label>' + '<input id="et-ancho" type="number" min="20" max="150" step="1" value="' + et.ancho + '"' + (et.tipo !== "personalizado" ? " disabled" : "") + "></div>" + '<div class="field-wrap"><label for="et-alto">Alto personalizado (mm)</label>' + '<input id="et-alto" type="number" min="15" max="150" step="1" value="' + et.alto + '"' + (et.tipo !== "personalizado" ? " disabled" : "") + "></div>" + '<div class="field-wrap"><label for="et-equipo">Mostrar el equipo</label>' + siNo("et-equipo", et.mostrarEquipo) + "</div>" + '<div class="field-wrap"><label for="et-cliente">Mostrar el cliente</label>' + siNo("et-cliente", et.mostrarCliente) + "</div>" + '<div class="field-wrap"><label for="et-codigo">Mostrar código de barras</label>' + siNo("et-codigo", et.mostrarCodigo) + "</div>" + '<div class="field-wrap"><label for="et-fecha">Mostrar fecha de ingreso</label>' + siNo("et-fecha", et.mostrarFecha) + "</div>" + "</div>" + '<div class="modal-foot"><button class="btn primary" type="submit">Guardar etiqueta ' + esc(etiquetaTamanoTexto(et)) + "</button></div></form>" + '<p class="meta" style="line-height:1.6">El botón de etiqueta de la ficha de cada equipo usará este tamaño. ' + 'Si apagas el código de barras, igual queda impreso el número de entrada.</p></section>' + '<section class="card"><h2 class="sec" style="margin-top:0">Así se verá la etiqueta</h2>' + '<p class="meta" style="line-height:1.6">Vista previa con un equipo de tu taller, en ' + esc(etiquetaTamanoTexto(et)) + '.</p>' + '<div class="ajuste-preview" id="etiqueta-preview">' + etiquetaMuestraHTML(et) + "</div></section></div>" + '<h2 class="sec" id="ajustes-impresoras">Impresoras</h2>' + '<section class="card"><h2 class="sec" style="margin-top:0">Selecciona tus impresoras</h2>' + '<p class="meta" style="line-height:1.65">Agrega aquí las impresoras de tu taller con el nombre que tienen en tu equipo ' + '(por ejemplo, la térmica POS80 del mostrador y la de etiquetas). Después elige en las ' + '<b>listas desplegables</b> cuál es la <b>predeterminada para las facturas</b> y cuál la ' + '<b>predeterminada para las etiquetas de equipos</b>: puede ser la misma impresora para las dos cosas ' + 'o una distinta para cada una. También puedes marcarla con el cuadrito en la lista de abajo; ' + 'las dos formas quedan sincronizadas y al elegir otra, la anterior se desmarca sola.</p>' + '<p class="meta" style="line-height:1.65">El navegador no deja ver la lista de impresoras instaladas en tu equipo ni elegirla solo al imprimir. ' + 'Por eso la lista la armas tú aquí, y al imprimir eliges ese mismo nombre en la ventana de impresión del sistema; ' + 'la app te recuerda cuál toca al descargar cada factura y cada etiqueta.</p>' + '<div class="imp-selects">' + '<div class="field-wrap"><label for="imp-select-factura">Impresora predeterminada para facturas</label>' + '<select id="imp-select-factura" class="imp-select" data-uso="factura"' + (impresorasConfig().length ? "" : " disabled") + ">" + opcionesImpresora(a.impresoraFactura) + "</select></div>" + '<div class="field-wrap"><label for="imp-select-etiqueta">Impresora predeterminada para etiquetas de equipos</label>' + '<select id="imp-select-etiqueta" class="imp-select" data-uso="etiqueta"' + (impresorasConfig().length ? "" : " disabled") + ">" + opcionesImpresora(a.impresoraEtiqueta) + "</select></div>" + "</div>" + (impresorasConfig().length ? '<div class="list">' + impresorasConfig().map(function (p) {
+  }).join("") + "</select></div>" + '<div class="field-wrap"><label for="et-ancho">Ancho personalizado (mm)</label>' + '<input id="et-ancho" type="number" min="20" max="150" step="1" value="' + et.ancho + '"' + (et.tipo !== "personalizado" ? " disabled" : "") + "></div>" + '<div class="field-wrap"><label for="et-alto">Alto personalizado (mm)</label>' + '<input id="et-alto" type="number" min="15" max="150" step="1" value="' + et.alto + '"' + (et.tipo !== "personalizado" ? " disabled" : "") + "></div>" + '<div class="field-wrap"><label for="et-equipo">Mostrar el equipo</label>' + siNo("et-equipo", et.mostrarEquipo) + "</div>" + '<div class="field-wrap"><label for="et-cliente">Mostrar el cliente</label>' + siNo("et-cliente", et.mostrarCliente) + "</div>" + '<div class="field-wrap"><label for="et-codigo">Mostrar código de barras</label>' + siNo("et-codigo", et.mostrarCodigo) + "</div>" + '<div class="field-wrap"><label for="et-fecha">Mostrar fecha de ingreso</label>' + siNo("et-fecha", et.mostrarFecha) + "</div>" + "</div>" + '<div class="modal-foot"><button class="btn primary" type="submit">Guardar etiqueta ' + esc(etiquetaTamanoTexto(et)) + "</button></div></form>" + '<p class="meta" style="line-height:1.6">El botón de etiqueta de la ficha de cada equipo usará este tamaño. ' + 'Si apagas el código de barras, igual queda impreso el número de entrada.</p></section>' + '<section class="card"><h2 class="sec" style="margin-top:0">Así se verá la etiqueta</h2>' + '<p class="meta" style="line-height:1.6">Vista previa con un equipo de tu taller, en ' + esc(etiquetaTamanoTexto(et)) + '.</p>' + '<div class="ajuste-preview" id="etiqueta-preview">' + etiquetaMuestraHTML(et) + "</div></section></div>" + '<h2 class="sec" id="ajustes-impresoras">Impresoras</h2>' + '<section class="card"><h2 class="sec" style="margin-top:0">Selecciona tus impresoras</h2>' + '<p class="meta" style="line-height:1.65">Agrega aquí las impresoras de tu taller con el nombre que tienen en tu equipo ' + '(por ejemplo, la térmica POS80 del mostrador y la de etiquetas). Después elige en las ' + '<b>listas desplegables</b> cuál es la <b>predeterminada para las facturas</b> y cuál la ' + '<b>predeterminada para las etiquetas de equipos</b>: puede ser la misma impresora para las dos cosas ' + 'o una distinta para cada una. También puedes marcarla con el cuadrito en la lista de abajo; ' + 'las dos formas quedan sincronizadas y al elegir otra, la anterior se desmarca sola.</p>' + '<p class="meta" style="line-height:1.65">El navegador no deja ver la lista de impresoras instaladas en tu equipo ni elegirla solo al imprimir. ' + 'Por eso la lista la armas tú aquí, y al imprimir eliges ese mismo nombre en la ventana de impresión del sistema; ' + 'puedes elegirla en la ventana emergente al guardar un equipo o al abrir la factura, y la app te recuerda cuál toca al imprimir.</p>' + '<div class="imp-selects">' + '<div class="field-wrap"><label for="imp-select-factura">Impresora predeterminada para facturas</label>' + '<select id="imp-select-factura" class="imp-select" data-uso="factura"' + (impresorasConfig().length ? "" : " disabled") + ">" + opcionesImpresora(a.impresoraFactura) + "</select></div>" + '<div class="field-wrap"><label for="imp-select-etiqueta">Impresora predeterminada para etiquetas de equipos</label>' + '<select id="imp-select-etiqueta" class="imp-select" data-uso="etiqueta"' + (impresorasConfig().length ? "" : " disabled") + ">" + opcionesImpresora(a.impresoraEtiqueta) + "</select></div>" + "</div>" + (impresorasConfig().length ? '<div class="list">' + impresorasConfig().map(function (p) {
     return '<div class="row-card"><div class="grow"><h3>' + esc(p.nombre) + '</h3>' + '<div class="meta">' + esc(p.detalle || "Impresora del taller") + '</div>' + '<div style="display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:11px">' + '<label class="check-line"><input type="checkbox" class="imp-predeterminada" data-uso="factura" data-id="' + esc(p.id) + '"' + (a.impresoraFactura === p.id ? " checked" : "") + '><span>Predeterminada para facturas</span></label>' + '<label class="check-line"><input type="checkbox" class="imp-predeterminada" data-uso="etiqueta" data-id="' + esc(p.id) + '"' + (a.impresoraEtiqueta === p.id ? " checked" : "") + '><span>Predeterminada para etiquetas</span></label>' + '</div></div>' + '<button class="btn small danger" data-act="borrar-impresora" data-id="' + esc(p.id) + '">Eliminar</button></div>';
   }).join("") + "</div>" : '<div class="empty"><b>Todavía no agregaste impresoras</b>Agrega la primera abajo, con el nombre que tiene en tu equipo.</div>') + '<form id="impresora-form" style="margin-top:16px"><b style="font-size:14.5px">Agregar impresora</b>' + '<div class="fields" style="margin-top:11px">' + '<div class="field-wrap"><label for="imp-nombre">Nombre de la impresora</label>' + '<input id="imp-nombre" required placeholder="Ej. POS80 del mostrador"></div>' + '<div class="field-wrap"><label for="imp-detalle">Detalle (opcional)</label>' + '<input id="imp-detalle" placeholder="Ej. Térmica 80 mm, USB · Etiquetas 40×30, Bluetooth"></div>' + '</div>' + '<div style="display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px">' + '<label class="check-line" for="imp-nueva-factura"><input id="imp-nueva-factura" type="checkbox">' + '<span>Marcarla como predeterminada para facturas</span></label>' + '<label class="check-line" for="imp-nueva-etiqueta"><input id="imp-nueva-etiqueta" type="checkbox">' + '<span>Marcarla como predeterminada para etiquetas</span></label>' + '</div>' + '<div class="modal-foot"><button class="btn primary" type="submit">Agregar impresora</button></div></form></section>' + '<h2 class="sec" id="ajustes-copia">Copia de seguridad</h2>' + '<div class="notice" style="margin-bottom:16px"><b>Firebase solo guarda los datos y los permisos</b>' + 'Firebase guarda tu taller y quién puede entrar. La copia de seguridad es otra cosa: primero se hace una copia local en este equipo ' + 'y después se sube a la nube que <b>tú</b> elijas aquí. Cada colaborador elige la suya: tu elección no obliga a nadie más. ' + 'Inicia sesión en Google, MEGA u OneDrive y ahí se guarda tu copia. Al guardar datos te pregunta «¿Guardar?» y sube la copia; antes de cerrar la deja local y al abrir otra vez sube la pendiente sola. ' + 'Si se te daña el sistema operativo, desde aquí mismo puedes <b>descargar la copia de tu nube</b> o ' + '<b>restaurarla directo</b> para recuperar todo en el equipo nuevo.</div>' + vCopiaCuerpo() + '<h2 class="sec" id="ajustes-usuarios">Inicio de sesión y usuarios</h2>' + (nube.user ? '<section class="card" style="margin-bottom:16px"><h2 class="sec" style="margin-top:0">Cambiar mi contraseña</h2>' + '<form id="cambiar-pass-form"><div class="fields">' + '<div class="field-wrap"><label for="pass-actual">Contraseña actual</label>' + '<input id="pass-actual" type="password" required autocomplete="current-password"></div>' + '<div class="field-wrap"><label for="pass-nueva">Contraseña nueva</label>' + '<input id="pass-nueva" type="password" required minlength="6" autocomplete="new-password"></div>' + '<div class="field-wrap"><label for="pass-repetir">Repite la contraseña nueva</label>' + '<input id="pass-repetir" type="password" required minlength="6" autocomplete="new-password"></div>' + '</div><div class="modal-foot"><button class="btn primary" type="submit">Cambiar mi contraseña</button></div></form>' + (esAdmin() ? '' : '<p class="meta" style="line-height:1.6">Guarda bien tu contraseña. Si la olvidas por completo, en la pantalla de inicio toca <b>Olvidé mi contraseña</b>: al propietario le llega la solicitud y puede crearte un usuario nuevo con contraseña por defecto copiándote todo tu taller, sin perder datos. Mientras puedas entrar, puedes cambiarla aquí.</p>') + "</section>" : "") + '<section class="card" style="margin-bottom:16px"><h2 class="sec" style="margin-top:0">Usuarios guardados en este equipo</h2>' + '<p class="meta" style="line-height:1.65">En la ventana de entrar puedes elegir tu usuario en la lista desplegable. ' + 'La contraseña solo queda guardada en este equipo si marcaste «Guardar contraseña en este equipo», y así el programa no te cierra la sesión solo. ' + 'Para la copia de seguridad, inicia sesión en Google, MEGA u OneDrive en el apartado de copia de arriba.</p>' + (guardados.length ? '<div class="list">' + guardados.map(function (u) {
     return '<div class="row-card"><div class="grow"><h3>' + esc(u.usuario) + '</h3>' + '<div class="meta">' + (u.guardarPass ? "Contraseña guardada en este equipo" : "Solo el usuario; la contraseña se escribe cada vez") + "</div></div>" + '<span class="chip ' + (u.guardarPass ? "warn" : "info") + '">' + (u.guardarPass ? "No cierra sesión solo" : "Pide contraseña") + "</span>" + '<button class="btn small danger" data-act="olvidar-usuario-guardado" data-usuario="' + esc(u.usuario) + '">Quitar de este equipo</button></div>';
@@ -7346,6 +8325,14 @@ document.addEventListener("click", function (ev) {
   if (act === "tema") {
     aplicarTema(el.getAttribute("data-tema"));
     if (nube.user) programarCopiaAutomatica();
+    return;
+  }
+  if (act === "aviso-whatsapp") {
+    registrarAvisoWhatsApp(id, el.getAttribute("data-estado"), el.getAttribute("data-tel"), el);
+    return;
+  }
+  if (act === "confirmar-aviso-enviado") {
+    confirmarAvisoEnviado(id, el);
     return;
   }
   if (act === "preparar-acceso") {
@@ -7438,10 +8425,95 @@ document.addEventListener("click", function (ev) {
     verEtiquetaRecepcion(id);
     return;
   }
+  if (act === "recepcion-opciones") {
+    mostrarRecepcionGuardada(id, false);
+    return;
+  }
+  if (act === "imprimir-ticket") {
+    var eqImpT = equipo(id);
+    if (eqImpT) imprimirDocumento("Ticket de recepción " + eqImpT.id, ticketHTML(eqImpT), true, "factura");
+    return;
+  }
+  if (act === "descargar-imagen-ticket") {
+    var eqImgT = equipo(id);
+    if (eqImgT) {
+      descargarImagenCanvas(crearCanvasTicket(eqImgT), "ticket-recepcion-" + eqImgT.id + ".png");
+      toast("Imagen del ticket " + eqImgT.id + " descargada.");
+    }
+    return;
+  }
+  if (act === "imprimir-etiqueta-recepcion") {
+    var eqImpE = equipo(id);
+    if (eqImpE) imprimirDocumento("Etiqueta de recepción " + eqImpE.id, etiquetaRecepcionHTML(eqImpE), {
+      etiqueta: etiquetaConfig()
+    }, "etiqueta");
+    return;
+  }
+  if (act === "descargar-imagen-etiqueta") {
+    var eqImgE = equipo(id);
+    if (eqImgE) {
+      descargarImagenCanvas(crearCanvasEtiqueta(eqImgE), "etiqueta-recepcion-" + eqImgE.id + ".png");
+      toast("Imagen de la etiqueta " + eqImgE.id + " descargada en " + etiquetaTamanoTexto() + ".");
+    }
+    return;
+  }
+  if (act === "imprimir-factura") {
+    var facImp = db.facturas.filter(function (x) {
+      return x.id === id;
+    })[0];
+    if (facImp) imprimirDocumento("Factura " + facImp.id, facturaHTML(facImp), true, "factura");
+    return;
+  }
+  if (act === "descargar-factura-pdf") {
+    descargarFacturaPDF(id);
+    return;
+  }
+  if (act === "factura-pdf-whatsapp") {
+    enviarFacturaPDFWhatsApp(id, el.getAttribute("data-tel"), el);
+    return;
+  }
+  if (act === "agregar-impresora-emergente") {
+    var usoNueva = el.getAttribute("data-uso") === "etiqueta" ? "etiqueta" : "factura";
+    var cajaNueva = el.closest(".impresora-box");
+    var entradaNueva = cajaNueva ? cajaNueva.querySelector(".nueva-impresora-nombre") : null;
+    var nombreNueva = entradaNueva ? entradaNueva.value.trim() : "";
+    if (!nombreNueva) {
+      toast("Escribe el nombre de la impresora.");
+      return;
+    }
+    normalizarDB();
+    var impNueva = impresorasConfig().filter(function (p) {
+      return p.nombre.toLowerCase() === nombreNueva.toLowerCase();
+    })[0];
+    if (!impNueva) {
+      impNueva = {
+        id: uid("IMP"),
+        nombre: nombreNueva,
+        detalle: usoNueva === "etiqueta" ? "Etiquetas de equipos" : "Facturas"
+      };
+      db.ajustes.impresoras.push(impNueva);
+    }
+    db.ajustes[usoNueva === "etiqueta" ? "impresoraEtiqueta" : "impresoraFactura"] = impNueva.id;
+    syncNube();
+    if (cajaNueva) {
+      var selectNueva = cajaNueva.querySelector(".imp-select-emergente");
+      if (selectNueva) {
+        __tunnel.setInnerHTML(selectNueva, opcionesImpresoraEmergente(impNueva), "innerHTML");
+        selectNueva.value = impNueva.id;
+      }
+      var ayudaNueva = cajaNueva.querySelector(".impresora-ayuda");
+      if (ayudaNueva) ayudaNueva.textContent = textoAyudaImpresora(impNueva);
+      if (entradaNueva) entradaNueva.value = "";
+    }
+    toast("«" + impNueva.nombre + "» quedó seleccionada para " + (usoNueva === "etiqueta" ? "las etiquetas de equipos." : "las facturas."));
+    return;
+  }
   if (act === "guardar-estado") {
     var eq = equipo(id);
-    var nuevo = $("#eq-estado").value;
-    if (eq && nuevo !== eq.estado) {
+    if (!eq) return;
+    var nuevo = $("#eq-estado").value,
+      anterior = eq.estado;
+    if (nuevo !== eq.estado) {
       eq.estado = nuevo;
       eq.checklist = Object.assign(eq.checklist || {}, checklistSegunEstado(eq));
       eq.historial.push({
@@ -7449,15 +8521,21 @@ document.addEventListener("click", function (ev) {
         texto: "Estado: " + nuevo
       });
       syncNube();
-      toast("Estado guardado: " + nuevo + ". El mensaje de WhatsApp ya quedó actualizado.");
     }
     render();
+    if (despuesDeCambiarEstado(eq, anterior)) return;
+    if (nuevo === anterior && debeAvisarCliente(eq.estado)) {
+      mostrarAvisoCliente(eq);
+      return;
+    }
     verEquipo(id);
+    toast(nuevo !== anterior ? "Estado guardado: " + nuevo + "." : "Ese ya es el estado del equipo.");
     return;
   }
   if (act === "toggle-check") {
     var eqc = equipo(id);
     if (!eqc) return;
+    var estadoAntesCheck = eqc.estado;
     var key = el.getAttribute("data-key");
     eqc.checklist = eqc.checklist || {};
     eqc.checklist[key] = !eqc.checklist[key];
@@ -7483,12 +8561,14 @@ document.addEventListener("click", function (ev) {
     });
     syncNube();
     render();
+    if (despuesDeCambiarEstado(eqc, estadoAntesCheck)) return;
     verEquipo(id);
     return;
   }
   if (act === "diagnostico-listo") {
     var eqd = equipo(id);
     if (!eqd) return;
+    var estadoAntesDiag = eqd.estado;
     eqd.estado = "Esperando presupuesto";
     eqd.checklist = eqd.checklist || {};
     eqd.checklist.diagnostico = true;
@@ -7498,6 +8578,7 @@ document.addEventListener("click", function (ev) {
     });
     syncNube();
     render();
+    if (despuesDeCambiarEstado(eqd, estadoAntesDiag)) return;
     verEquipo(id);
     toast("Diagnóstico listo. Avísale al cliente por WhatsApp con el presupuesto.");
     return;
@@ -7505,6 +8586,7 @@ document.addEventListener("click", function (ev) {
   if (act === "pasar-reparacion") {
     var eqr = equipo(id);
     if (!eqr) return;
+    var estadoAntesRep = eqr.estado;
     eqr.tipo = "Reparación";
     eqr.estado = "En reparación";
     eqr.checklist = eqr.checklist || {};
@@ -7517,6 +8599,7 @@ document.addEventListener("click", function (ev) {
     });
     syncNube();
     render();
+    if (despuesDeCambiarEstado(eqr, estadoAntesRep)) return;
     verEquipo(id);
     toast("Equipo pasado a reparación. Ya quedó marcado en el check list.");
     return;
@@ -8198,6 +9281,15 @@ document.addEventListener("click", function (ev) {
     });
     return;
   }
+  if (act === "copia-google-redirect") {
+    if (esLimitado()) {
+      toast("Un usuario limitado no puede cambiar la copia de seguridad.");
+      return;
+    }
+    leerFormularioCopia();
+    entrarGoogleEnEstaPestana();
+    return;
+  }
   if (act === "copia-conectar" || act === "copia-conectar-servicio" || act === "copia-desconectar" || act === "copia-subir-ahora" || act === "copia-local-ahora" || act === "copia-descargar" || act === "copia-restaurar-local" || act === "copia-descargar-nube" || act === "copia-restaurar-nube") {
     if (esLimitado()) {
       toast("Un usuario limitado no puede cambiar la copia de seguridad.");
@@ -8419,6 +9511,16 @@ function guardarAjustesLocalDesdeFormulario() {
   });
   return true;
 }
+function guardarAvisosDesdeFormulario() {
+  var modo = $("#av-modo");
+  if (!modo) return false;
+  normalizarDB();
+  db.ajustes.modoAvisoCliente = modo.value;
+  db.ajustes.codigoPaisWhatsApp = String($("#av-codigo-pais").value || "").replace(/\D/g, "").slice(0, 4);
+  db.ajustes.horarioRetiro = $("#av-horario").value.trim();
+  db.ajustes.mensajeRetiro = $("#av-mensaje-retiro").value.trim();
+  return true;
+}
 function guardarEtiquetaDesdeFormulario() {
   var cfg = leerFormularioEtiqueta();
   if (!cfg) return null;
@@ -8471,6 +9573,39 @@ document.addEventListener("input", function (ev) {
 });
 document.addEventListener("change", function (ev) {
   var t = ev.target;
+  if (t.id === "eq-estado") {
+    var eqAviso = equipo(t.getAttribute("data-id"));
+    if (eqAviso) {
+      var cAviso = cliente(eqAviso.clienteId);
+      var mensajeAviso = waMensaje(eqAviso, t.value);
+      var cajaMensaje = $("#eq-aviso-mensaje");
+      if (cajaMensaje) cajaMensaje.textContent = mensajeAviso;
+      var cajaBotones = $("#eq-aviso-botones");
+      if (cajaBotones) __tunnel.setInnerHTML(cajaBotones, waBotones(cAviso, mensajeAviso, "btn teal", etiquetaBotonAviso(t.value), {
+        equipoId: eqAviso.id,
+        estado: t.value
+      }), "innerHTML");
+    }
+    return;
+  }
+  if (["av-modo", "av-codigo-pais", "av-horario", "av-mensaje-retiro"].indexOf(t.id) >= 0) {
+    if (guardarAvisosDesdeFormulario()) syncNube();
+    return;
+  }
+  if (t.classList && t.classList.contains("imp-select-emergente")) {
+    normalizarDB();
+    var usoEmergente = t.getAttribute("data-uso") === "etiqueta" ? "etiqueta" : "factura";
+    var impEmergente = impresorasConfig().filter(function (p) {
+      return p.id === t.value;
+    })[0] || null;
+    db.ajustes[usoEmergente === "etiqueta" ? "impresoraEtiqueta" : "impresoraFactura"] = impEmergente ? impEmergente.id : "";
+    syncNube();
+    var cajaEmergente = t.closest(".impresora-box");
+    var ayudaEmergente = cajaEmergente ? cajaEmergente.querySelector(".impresora-ayuda") : null;
+    if (ayudaEmergente) ayudaEmergente.textContent = textoAyudaImpresora(impEmergente);
+    toast(impEmergente ? "«" + impEmergente.nombre + "» quedó seleccionada para " + (usoEmergente === "etiqueta" ? "las etiquetas de equipos." : "las facturas.") : "Elegirás la impresora en la ventana de impresión.");
+    return;
+  }
   if (t.classList && (t.classList.contains("imp-predeterminada") || t.classList.contains("imp-select"))) {
     normalizarDB();
     var usoImp = t.getAttribute("data-uso");
@@ -8643,6 +9778,14 @@ document.addEventListener("submit", function (ev) {
     }).catch(function (e) {
       toast("No se pudo cambiar la contraseña: " + errorFirebase(e));
     });
+  }
+  if (ev.target.id === "avisos-form") {
+    ev.preventDefault();
+    if (!guardarAvisosDesdeFormulario()) return;
+    render();
+    var destinoAv = $("#ajustes-avisos");
+    if (destinoAv) destinoAv.scrollIntoView();
+    guardarAjustesAhora("Avisos al cliente guardados.");
   }
   if (ev.target.id === "etiqueta-form") {
     ev.preventDefault();
@@ -9129,7 +10272,8 @@ function importarRespaldo(file) {
   });
 }
 render();
-revisarSesionGuardada();</script>
+revisarSesionGuardada();
+revisarRedirectGoogle();</script>
 
 
 </body></html>
